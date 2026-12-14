@@ -319,6 +319,10 @@ def update_readme(articles: list[Article]) -> None:
 # --------------------------------------------------------------------------- #
 
 
+def plural(count: int, word: str) -> str:
+    return word if count == 1 else f"{word}s"
+
+
 def heat_level(count: int, peak: int) -> int:
     """Map a day's count to one of five levels, relative to the year's busiest day."""
     if count <= 0:
@@ -387,8 +391,8 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
     metrics = [
         (f"{stats.contributions_year:,}", "", "contributions"),
         (f"{stats.contributions_total:,}", "", f"since joining in {stats.member_since}"),
-        (str(stats.current_streak), "days", "current streak"),
-        (str(stats.longest_streak), "days", "longest streak"),
+        (str(stats.current_streak), plural(stats.current_streak, "day"), "current streak"),
+        (str(stats.longest_streak), plural(stats.longest_streak, "day"), "longest streak"),
     ]
     column = (width - 2 * pad) / len(metrics)
     for index, (value, unit, label) in enumerate(metrics):
