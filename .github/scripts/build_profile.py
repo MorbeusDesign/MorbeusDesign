@@ -3,9 +3,9 @@
 
 Runs daily in GitHub Actions (see .github/workflows/profile.yml) and writes:
 
-* assets/generated/stats-{light,dark}.svg      activity card (contributions, streaks, repos)
-* assets/generated/languages-{light,dark}.svg  language share across owned repositories
-* the "latest writing" list in README.md        newest articles from the Medium RSS feed
+* assets/generated/activity-{light,dark}.svg  activity panel: contributions, streaks,
+                                              a year heatmap and the language mix
+* the "latest writing" list in README.md       newest articles from the Medium RSS feed
 
 Standard library only, so the workflow needs no install step. Every network
 call fails loudly: if GitHub or Medium is unreachable, the job fails and the
@@ -53,23 +53,32 @@ LOW_PRIORITY_LANGUAGES = {"HTML", "CSS", "SCSS"}
 THEMES = {
     "light": {
         "bg": "#ffffff",
+        "bg_alt": "#f8fafc",
         "border": "#d0d7de",
         "title": "#0f172a",
         "text": "#1e293b",
         "muted": "#566579",
         "accent": "#0d9488",
-        "accent_soft": "#ccfbf1",
+        "accent_2": "#0369a1",
+        "glow": "#2dd4bf",
+        "glow_opacity": "0.16",
         "track": "#eef2f6",
+        # Heatmap levels: empty, then four steps of the teal scale.
+        "levels": ["#eef2f6", "#99f6e4", "#2dd4bf", "#0d9488", "#115e59"],
     },
     "dark": {
         "bg": "#0d1117",
+        "bg_alt": "#111823",
         "border": "#30363d",
         "title": "#f0f6fc",
         "text": "#e6edf3",
         "muted": "#8b949e",
         "accent": "#2dd4bf",
-        "accent_soft": "#134e4a",
-        "track": "#21262d",
+        "accent_2": "#38bdf8",
+        "glow": "#14b8a6",
+        "glow_opacity": "0.22",
+        "track": "#1c2430",
+        "levels": ["#1c2430", "#134e4a", "#0f766e", "#14b8a6", "#5eead4"],
     },
 }
 
@@ -91,7 +100,8 @@ class Stats:
     repos: int
     stars: int
     member_since: int
-    weekly: list[int]  # contributions per week, oldest first (53 weeks)
+    grid: list[list[int]]  # 53 week columns x 7 days (Sun..Sat), -1 = future
+    grid_start: dt.date  # Sunday of the first column
 
 
 @dataclass
@@ -197,6 +207,7 @@ def fetch_github(login: str, token: str) -> tuple[Stats, list[Language]]:
     ordered = sorted(days.items())
     last_year = [count for day, count in ordered if day > today - dt.timedelta(days=365)]
 
+    grid_start, grid = calendar_grid(dict(ordered), today)
     repos = profile["repositories"]
     stats = Stats(
         contributions_year=sum(last_year),
@@ -206,7 +217,8 @@ def fetch_github(login: str, token: str) -> tuple[Stats, list[Language]]:
         repos=repos["totalCount"],
         stars=sum(node["stargazerCount"] for node in repos["nodes"]),
         member_since=created.year,
-        weekly=weekly_totals(ordered, today),
+        grid=grid,
+        grid_start=grid_start,
     )
     return stats, aggregate_languages(repos["nodes"])
 
@@ -234,13 +246,18 @@ def longest_streak(days: list[tuple[dt.date, int]]) -> int:
     return best
 
 
-def weekly_totals(days: list[tuple[dt.date, int]], today: dt.date, weeks: int = 53) -> list[int]:
-    totals = [0] * weeks
-    for day, count in days:
-        age = (today - day).days // 7
-        if 0 <= age < weeks:
-            totals[weeks - 1 - age] += count
-    return totals
+def calendar_grid(counts: dict[dt.date, int], today: dt.date, weeks: int = 53) -> tuple[dt.date, list[list[int]]]:
+    """Lay the last year out like GitHub's graph: one column per week, Sunday on top."""
+    last_sunday = today - dt.timedelta(days=(today.weekday() + 1) % 7)
+    start = last_sunday - dt.timedelta(weeks=weeks - 1)
+    grid = []
+    for week in range(weeks):
+        column = []
+        for weekday in range(7):
+            day = start + dt.timedelta(days=week * 7 + weekday)
+            column.append(-1 if day > today else counts.get(day, 0))
+        grid.append(column)
+    return start, grid
 
 
 def aggregate_languages(repos: list[dict]) -> list[Language]:
@@ -302,122 +319,159 @@ def update_readme(articles: list[Article]) -> None:
 # --------------------------------------------------------------------------- #
 
 
-def svg_document(width: int, height: int, label: str, theme: dict, body: str) -> str:
-    # CSS animations work in SVGs that GitHub serves as images: elements fade
-    # in one after another, bars grow from the baseline. Motion is disabled
-    # for visitors who ask for reduced motion.
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label)}">
-<title>{html.escape(label)}</title>
-<style>
-  .title {{ font: 600 15px {FONT_SANS}; fill: {theme['title']}; }}
-  .label {{ font: 400 12px {FONT_SANS}; fill: {theme['muted']}; }}
-  .value {{ font: 600 22px {FONT_MONO}; fill: {theme['text']}; }}
-  .small {{ font: 400 11px {FONT_SANS}; fill: {theme['muted']}; }}
-  .lang  {{ font: 500 12px {FONT_SANS}; fill: {theme['text']}; }}
-  .fade  {{ opacity: 0; animation: fade .6s ease-out forwards; }}
-  .grow  {{ transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: grow .8s cubic-bezier(.2,.7,.2,1) forwards; }}
-  .slide {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: slide .9s cubic-bezier(.2,.7,.2,1) forwards; }}
-  @keyframes fade  {{ to {{ opacity: 1; }} }}
-  @keyframes grow  {{ to {{ transform: scaleY(1); }} }}
+def heat_level(count: int, peak: int) -> int:
+    """Map a day's count to one of five levels, relative to the year's busiest day."""
+    if count <= 0:
+        return 0
+    return min(4, 1 + int(3 * count / max(peak, 1)))
+
+
+def render_activity(stats: Stats, languages: list[Language], theme: dict, updated: dt.date) -> str:
+    """One full-width panel: headline numbers, a year heatmap and the language mix.
+
+    Motion (CSS keyframes work inside SVGs that GitHub serves as images):
+    numbers rise in, the heatmap reveals column by column like a wave, the
+    language bar slides open and a status dot pulses. Everything is static
+    for visitors who prefer reduced motion.
+    """
+    width, height = 900, 430
+    pad = 40
+    sans, mono = FONT_SANS, FONT_MONO
+
+    style = f"""
+  .eyebrow {{ font: 600 11px {sans}; letter-spacing: .14em; fill: {theme['accent']}; }}
+  .title   {{ font: 600 22px {sans}; fill: {theme['title']}; }}
+  .meta    {{ font: 400 12px {sans}; fill: {theme['muted']}; }}
+  .value   {{ font: 700 34px {mono}; fill: url(#ink); }}
+  .unit    {{ font: 600 16px {mono}; fill: {theme['muted']}; }}
+  .label   {{ font: 400 12.5px {sans}; fill: {theme['muted']}; }}
+  .month   {{ font: 400 10.5px {sans}; fill: {theme['muted']}; }}
+  .lang    {{ font: 500 12.5px {sans}; fill: {theme['text']}; }}
+  .rise    {{ opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }}
+  .cell    {{ opacity: 0; animation: pop .45s ease-out forwards; }}
+  .slide   {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: slide 1s cubic-bezier(.2,.7,.2,1) forwards; }}
+  .pulse   {{ transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }}
+  @keyframes rise  {{ from {{ opacity: 0; transform: translateY(8px); }} to {{ opacity: 1; transform: none; }} }}
+  @keyframes pop   {{ to {{ opacity: 1; }} }}
   @keyframes slide {{ to {{ transform: scaleX(1); }} }}
+  @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .55; }} 70%, 100% {{ transform: scale(3); opacity: 0; }} }}
   @media (prefers-reduced-motion: reduce) {{
-    .fade, .grow, .slide {{ animation: none; opacity: 1; transform: none; }}
-  }}
-</style>
-<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="{theme['bg']}" stroke="{theme['border']}"/>
-{body}
-</svg>
-"""
+    .rise, .cell, .slide, .pulse {{ animation: none; opacity: 1; transform: none; }}
+    .pulse {{ opacity: 0; }}
+  }}"""
 
-
-def render_stats(stats: Stats, theme: dict) -> str:
-    width, height = 495, 205
-    metrics = [
-        (f"{stats.contributions_year:,}", "last 12 months"),
-        (f"{stats.contributions_total:,}", f"since {stats.member_since}"),
-        (f"{stats.current_streak} d", "current streak"),
-        (f"{stats.longest_streak} d", "longest streak"),
+    parts = [
+        "<defs>",
+        f'<linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{theme["accent"]}"/><stop offset="1" stop-color="{theme["accent_2"]}"/></linearGradient>',
+        f'<radialGradient id="glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="{theme["glow"]}" stop-opacity="{theme["glow_opacity"]}"/><stop offset="1" stop-color="{theme["glow"]}" stop-opacity="0"/></radialGradient>',
+        f'<clipPath id="card"><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14"/></clipPath>',
+        f'<clipPath id="bar"><rect x="{pad}" y="{height - 64}" width="{width - 2 * pad}" height="8" rx="4"/></clipPath>',
+        "</defs>",
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="{theme["bg"]}" stroke="{theme["border"]}"/>',
+        f'<g clip-path="url(#card)"><ellipse cx="60" cy="0" rx="520" ry="300" fill="url(#glow)"/>'
+        f'<rect x="0" y="0" width="{width}" height="3" fill="url(#ink)"/></g>',
     ]
-    parts = [f'<text class="title fade" x="24" y="36">Contributions</text>']
+
+    # Header.
+    parts.append(f'<text class="eyebrow rise" x="{pad}" y="46">GITHUB · LAST 12 MONTHS</text>')
+    parts.append(f'<text class="title rise" style="animation-delay:.05s" x="{pad}" y="76">Contribution activity</text>')
+    status_x = width - pad
     parts.append(
-        f'<text class="small fade" x="{width - 24}" y="36" text-anchor="end">'
+        f'<g class="rise" style="animation-delay:.1s">'
+        f'<circle class="pulse" cx="{status_x - 134}" cy="42" r="4" fill="{theme["accent"]}"/>'
+        f'<circle cx="{status_x - 134}" cy="42" r="4" fill="{theme["accent"]}"/>'
+        f'<text class="meta" x="{status_x}" y="46" text-anchor="end">updated {updated:%d %b %Y}</text></g>'
+    )
+
+    # Headline numbers.
+    metrics = [
+        (f"{stats.contributions_year:,}", "", "contributions"),
+        (f"{stats.contributions_total:,}", "", f"since joining in {stats.member_since}"),
+        (str(stats.current_streak), "days", "current streak"),
+        (str(stats.longest_streak), "days", "longest streak"),
+    ]
+    column = (width - 2 * pad) / len(metrics)
+    for index, (value, unit, label) in enumerate(metrics):
+        x = pad + index * column
+        delay = 0.15 + index * 0.09
+        unit_svg = (
+            f'<text class="unit" x="{x + 22 * len(value) + 6}" y="138">{unit}</text>' if unit else ""
+        )
+        parts.append(
+            f'<g class="rise" style="animation-delay:{delay:.2f}s">'
+            f'<text class="value" x="{x}" y="138">{value}</text>{unit_svg}'
+            f'<text class="label" x="{x}" y="160">{html.escape(label)}</text></g>'
+        )
+
+    # Heatmap: 53 columns x 7 rows.
+    cell, gap = 12, 3.2
+    grid_w = len(stats.grid) * (cell + gap) - gap
+    gx = (width - grid_w) / 2
+    gy = 206
+    peak = max((c for week in stats.grid for c in week), default=0)
+    last_month = None
+    for w, week in enumerate(stats.grid):
+        x = gx + w * (cell + gap)
+        week_start = stats.grid_start + dt.timedelta(weeks=w)
+        if week_start.month != last_month and w < len(stats.grid) - 2:
+            parts.append(f'<text class="month rise" style="animation-delay:.3s" x="{x:.1f}" y="{gy - 9}">{week_start:%b}</text>')
+            last_month = week_start.month
+        for d, count in enumerate(week):
+            if count < 0:
+                continue
+            delay = 0.35 + w * 0.018 + d * 0.012
+            parts.append(
+                f'<rect class="cell" style="animation-delay:{delay:.3f}s" x="{x:.1f}" y="{gy + d * (cell + gap):.1f}" '
+                f'width="{cell}" height="{cell}" rx="3" fill="{theme["levels"][heat_level(count, peak)]}"/>'
+            )
+
+    # Heatmap legend.
+    legend_y = gy + 7 * (cell + gap) + 12
+    lx = width - pad - 5 * (cell + 3) - 34
+    parts.append(f'<g class="rise" style="animation-delay:1.2s"><text class="month" x="{lx - 8}" y="{legend_y + 10}" text-anchor="end">less</text>')
+    for level, color in enumerate(theme["levels"]):
+        parts.append(f'<rect x="{lx + level * (cell + 3)}" y="{legend_y}" width="{cell}" height="{cell}" rx="3" fill="{color}"/>')
+    parts.append(f'<text class="month" x="{lx + 5 * (cell + 3) + 4}" y="{legend_y + 10}">more</text></g>')
+    parts.append(
+        f'<text class="month rise" style="animation-delay:1.2s" x="{gx}" y="{legend_y + 10}">'
         f"{stats.repos} repositories · {stats.stars} stars</text>"
     )
 
-    for index, (value, label) in enumerate(metrics):
-        x = 24 + (index % 2) * 120
-        y = 78 + (index // 2) * 58
-        delay = 0.1 + index * 0.08
-        parts.append(
-            f'<g class="fade" style="animation-delay:{delay:.2f}s">'
-            f'<text class="value" x="{x}" y="{y}">{value}</text>'
-            f'<text class="label" x="{x}" y="{y + 18}">{html.escape(label)}</text></g>'
-        )
-
-    # Weekly contribution bars for the last year, right-hand side.
-    chart_x, chart_y, chart_w, chart_h = 272, 58, 199, 110
-    peak = max(stats.weekly) or 1
-    bar_gap = 1
-    bar_w = (chart_w - bar_gap * (len(stats.weekly) - 1)) / len(stats.weekly)
-    for index, count in enumerate(stats.weekly):
-        bar_h = max(2.0, chart_h * count / peak)
-        x = chart_x + index * (bar_w + bar_gap)
-        color = theme["accent"] if count else theme["track"]
-        delay = 0.3 + index * 0.012
-        parts.append(
-            f'<rect class="grow" style="animation-delay:{delay:.3f}s" x="{x:.2f}" '
-            f'y="{chart_y + chart_h - bar_h:.2f}" width="{bar_w:.2f}" height="{bar_h:.2f}" '
-            f'rx="1" fill="{color}"/>'
-        )
-    parts.append(
-        f'<text class="small fade" style="animation-delay:.9s" x="{chart_x}" y="{chart_y + chart_h + 20}">'
-        f"52 weeks</text>"
-    )
-    parts.append(
-        f'<text class="small fade" style="animation-delay:.9s" x="{chart_x + chart_w}" '
-        f'y="{chart_y + chart_h + 20}" text-anchor="end">peak {peak}/week</text>'
-    )
-    label = (
-        f"GitHub activity: {stats.contributions_year} contributions in the last 12 months, "
-        f"current streak {stats.current_streak} days, longest streak {stats.longest_streak} days"
-    )
-    return svg_document(width, height, label, theme, "\n".join(parts))
-
-
-def render_languages(languages: list[Language], theme: dict) -> str:
-    width, height = 495, 205
+    # Language mix.
     total = sum(lang.size for lang in languages) or 1
-    parts = [f'<text class="title fade" x="24" y="36">Languages in my repositories</text>']
-
-    # One stacked bar, segments slide in from the left.
-    bar_x, bar_y, bar_w, bar_h = 24, 56, width - 48, 10
-    parts.append(f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{theme["track"]}"/>')
-    parts.append(f'<clipPath id="bar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/></clipPath>')
+    bar_y = height - 64
+    parts.append(f'<rect x="{pad}" y="{bar_y}" width="{width - 2 * pad}" height="8" rx="4" fill="{theme["track"]}"/>')
     parts.append('<g clip-path="url(#bar)">')
     offset = 0.0
     for index, lang in enumerate(languages):
-        segment = bar_w * lang.size / total
+        segment = (width - 2 * pad) * lang.size / total
         parts.append(
-            f'<rect class="slide" style="animation-delay:{0.15 + index * 0.1:.2f}s" '
-            f'x="{bar_x + offset:.2f}" y="{bar_y}" width="{segment + 0.5:.2f}" height="{bar_h}" fill="{lang.color}"/>'
+            f'<rect class="slide" style="animation-delay:{1.0 + index * 0.08:.2f}s" x="{pad + offset:.1f}" y="{bar_y}" '
+            f'width="{segment + 0.5:.1f}" height="8" fill="{lang.color}"/>'
         )
         offset += segment
     parts.append("</g>")
-
-    # Legend in two columns.
+    lx = pad
     for index, lang in enumerate(languages):
-        x = 24 + (index % 2) * 230
-        y = 98 + (index // 2) * 30
         share = 100 * lang.size / total
-        delay = 0.4 + index * 0.08
+        text = f"{lang.name} {share:.0f}%"
         parts.append(
-            f'<g class="fade" style="animation-delay:{delay:.2f}s">'
-            f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{lang.color}"/>'
-            f'<text class="lang" x="{x + 18}" y="{y}">{html.escape(lang.name)}</text>'
-            f'<text class="label" x="{x + 200}" y="{y}" text-anchor="end">{share:.1f}%</text></g>'
+            f'<g class="rise" style="animation-delay:{1.2 + index * 0.06:.2f}s">'
+            f'<circle cx="{lx + 4}" cy="{bar_y + 30}" r="4" fill="{lang.color}"/>'
+            f'<text class="lang" x="{lx + 14}" y="{bar_y + 34}">{html.escape(text)}</text></g>'
         )
-    label = "Languages: " + ", ".join(f"{lang.name} {100 * lang.size / total:.0f}%" for lang in languages)
-    return svg_document(width, height, label, theme, "\n".join(parts))
+        lx += 30 + 7.2 * len(text)
+
+    label = (
+        f"GitHub activity: {stats.contributions_year} contributions in the last 12 months, "
+        f"current streak {stats.current_streak} days, longest streak {stats.longest_streak} days. Languages: "
+        + ", ".join(f"{lang.name} {100 * lang.size / total:.0f}%" for lang in languages)
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label)}">\n'
+        f"<title>{html.escape(label)}</title>\n<style>{style}\n</style>\n" + "\n".join(parts) + "\n</svg>\n"
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -426,8 +480,13 @@ def render_languages(languages: list[Language], theme: dict) -> str:
 
 
 def sample_data() -> tuple[Stats, list[Language]]:
-    weekly = [((i * 7) % 11) * (1 if i % 5 else 0) for i in range(53)]
-    stats = Stats(612, 1840, 9, 31, 9, 6, 2019, weekly)
+    today = dt.date.today()
+    counts = {
+        today - dt.timedelta(days=offset): (offset * 7) % 9 if (offset // 9) % 4 else 0
+        for offset in range(400)
+    }
+    start, grid = calendar_grid(counts, today)
+    stats = Stats(612, 1840, 9, 31, 9, 6, 2019, grid, start)
     languages = [
         Language("PHP", "#4F5D95", 52000),
         Language("JavaScript", "#f1e05a", 41000),
@@ -451,10 +510,11 @@ def main() -> int:
         update_readme(fetch_articles(os.environ.get("MEDIUM_USER", "themorbeus")))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    today = dt.date.today()
     for mode, theme in THEMES.items():
-        (OUT_DIR / f"stats-{mode}.svg").write_text(render_stats(stats, theme), encoding="utf-8")
-        (OUT_DIR / f"languages-{mode}.svg").write_text(render_languages(languages, theme), encoding="utf-8")
-    print(f"Rendered cards for {login}: {stats.contributions_year} contributions in the last year")
+        svg = render_activity(stats, languages, theme, today)
+        (OUT_DIR / f"activity-{mode}.svg").write_text(svg, encoding="utf-8")
+    print(f"Rendered activity panel for {login}: {stats.contributions_year} contributions in the last year")
     return 0
 
 

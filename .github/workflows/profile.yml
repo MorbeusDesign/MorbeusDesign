@@ -1,5 +1,5 @@
 # Refreshes the dynamic parts of the profile README once a day:
-# stats and language cards, the contribution snake and the latest articles.
+# the activity panel (contributions, streaks, languages) and the latest articles.
 name: Refresh profile
 
 on:
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Render stats cards and article list
+      - name: Render activity panel and article list
         env:
           # A fine-grained PAT (secret PROFILE_STATS_TOKEN, read-only) also
           # counts private repositories; without it only public data is used.
@@ -33,14 +33,6 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
           MEDIUM_USER: themorbeus
         run: python3 .github/scripts/build_profile.py
-
-      - name: Render contribution snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/generated/snake-light.svg?palette=github-light&color_snake=#0d9488&color_dots=#eef2f6,#99f6e4,#2dd4bf,#0d9488,#115e59
-            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#2dd4bf&color_dots=#161b22,#134e4a,#0f766e,#14b8a6,#5eead4
 
       - name: Commit changes
         run: |

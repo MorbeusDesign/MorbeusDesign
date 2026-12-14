@@ -92,23 +92,12 @@ My clients are professional services (*Freie Berufe*: practices, law firms, tax 
 
 ### GitHub activity
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg">
-    <img src="assets/generated/stats-light.svg" alt="Contribution stats" width="49%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages-dark.svg">
-    <img src="assets/generated/languages-light.svg" alt="Languages in my repositories" width="49%">
-  </picture>
-</p>
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/snake-dark.svg">
-  <img src="assets/generated/snake-light.svg" alt="Contribution graph being eaten by a snake" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
+  <img src="assets/generated/activity-light.svg" alt="Contribution activity, streaks and languages over the last 12 months" width="100%">
 </picture>
 
-<sub>No third-party stats service: the cards are drawn every day by a small Python script in this repository (<a href=".github/scripts/build_profile.py"><code>build_profile.py</code></a>, standard library only) from the GitHub GraphQL API, and committed by a <a href=".github/workflows/profile.yml">GitHub Actions workflow</a>.</sub>
+<sub>No third-party stats service: this panel is drawn every day by a small Python script in this repository (<a href=".github/scripts/build_profile.py"><code>build_profile.py</code></a>, standard library only) from the GitHub GraphQL API, and committed by a <a href=".github/workflows/profile.yml">GitHub Actions workflow</a>.</sub>
 
 ### Latest writing
 
