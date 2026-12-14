@@ -468,7 +468,8 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
 
     label = (
         f"GitHub activity: {stats.contributions_year} contributions in the last 12 months, "
-        f"current streak {stats.current_streak} days, longest streak {stats.longest_streak} days. Languages: "
+        f"current streak {stats.current_streak} {plural(stats.current_streak, 'day')}, "
+        f"longest streak {stats.longest_streak} {plural(stats.longest_streak, 'day')}. Languages: "
         + ", ".join(f"{lang.name} {100 * lang.size / total:.0f}%" for lang in languages)
     )
     return (
