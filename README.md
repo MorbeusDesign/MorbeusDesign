@@ -1,105 +1,125 @@
-# Hey, [Morbeus here!](https://www.morbeusdevelopment.com/)  <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="40px" height="40px">
+<div align="center">
 
-<h1>Welcome to my humble abode on GitHub</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-mark-dark.svg">
+  <img src="assets/logo-mark-light.svg" alt="Morbeus Dev logo" width="84">
+</picture>
 
-<img src = 'https://github.com/MorbeusDesign/MorbeusDesign/blob/main/MyGif_Home.gif' alt = 'Welcome from Morbeus' />
-<a href="https://www.buymeacoffee.com/Morbeus"><img src="https://media.giphy.com/media/FoAQVAmLEsOz8DV2HS/giphy.gif" align="right" width="300" /></a>&nbsp;
-<img src="https://github.com/MorbeusDesign/MorbeusDesign/blob/main/Developer.png" align="center" width="300" /> 
+# Fabio Trupia · Morbeus Dev
 
-<p >
+<a href="https://morbeusdevelopment.com">
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=20&duration=3200&pause=900&color=14B8A6&center=true&vCenter=true&width=560&height=40&lines=Custom+WordPress+block+themes;Design+systems+in+theme.json;AI+integration+that+does+real+work;Python+%C2%B7+PHP+%C2%B7+JavaScript" alt="Custom WordPress block themes, design systems in theme.json, AI integration, Python, PHP and JavaScript">
+</a>
 
-<a href="https://linkedin.com/in/morbeusdesign"><img align="left" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/linkedin.svg" alt="MorbeusDesign" height="30" width="30" /></a>&nbsp;
-<a href="https://www.facebook.com/TheMorbeusZone"><img align="left" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/facebook.svg" alt="MorbeusDesign" height="30" width="30" /></a>&nbsp;
-<a href="https://www.instagram.com/themorbeuszone"><img align="left" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/instagram.svg" alt="MorbeusDesign" height="30" width="30" /></a>&nbsp;
-<a href="https://www.pinterest.de/MorbeusDesignCom/"><img align="left" alt="MorbeusDesignCom" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/pinterest.svg" /></a>&nbsp;
-<a href="https://twitter.com/morbeusdesign"><img align="left" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/twitter.svg" alt="MorbeusDesign" height="30" width="30" /></a>&nbsp;
-<a href="https://codepen.io/MorbeusDesign"><img align="left" alt="MorbeusDesign" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/codepen.svg" /></a>&nbsp;
-<a href="https://www.freecodecamp.org/Morbeus"><img align="left" alt="FreeCodeCamp" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/freecodecamp.svg" /></a>&nbsp;
-<a href="https://www.buymeacoffee.com/Morbeus"><img align="left" alt="Buy me a Coffee" height="30" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@7.15.0/icons/buymeacoffee.svg" /></a>&nbsp;
-      
-</p>
+[![Website](https://img.shields.io/badge/morbeusdevelopment.com-0f766e?style=flat-square&logo=wordpress&logoColor=white)](https://morbeusdevelopment.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/morbeusdevelopment)
+[![X](https://img.shields.io/badge/@MorbeusDev-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/MorbeusDev)
+[![Medium](https://img.shields.io/badge/Medium-12100e?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@themorbeus)
 <br>
+![Based in Cologne](https://img.shields.io/badge/based_in-Cologne,_DE-475569?style=flat-square)
+![Building for the web since 2012](https://img.shields.io/badge/building_for_the_web-since_2012-475569?style=flat-square)
+![Profile views](https://komarev.com/ghpvc/?username=MorbeusDesign&style=flat-square&color=0d9488&label=profile+views)
 
-## About Me:
+</div>
 
-- 🖥️ I am an independent Freelancer Web- & PHP Developer based in Germany (Cologne) focused on creating great Web Experiences... 
+---
 
-- ✒️ I regulary write technical articles for [Quora](https://themorbeuszone.quora.com/) & [Medium](https://medium.com/@themorbeus)
+### About
 
-- 📚 I am currently reading: **Thinking, Fast and Slow** by daniel Kahneman, **Zero to One** by Peter Thiel
+I'm Fabio, an independent web developer from Cologne. I wrote my first HTML page in 1995, when there was no CSS to speak of, and I've been building websites professionally since 2012, first as **Morbeus Design**, now as **Morbeus Development**.
 
-- 💬 My interests are: 
-  - Italian Food
-  - Teaching Programming languages
-  - Writing Blog Articles about Programming Skills
-  - Reading Books about Existentialism (Sartre, Camus, Heidegger...)
-  - Reading Books about Mindfulness
-  - Playing Chess
-  
-- 📺 My Favorite Movies: 
-  - Interstellar
-  - Inception
-  - The Matrix
-  - The Lord of the Rings/The Hobbit/Rings Of Power(serie)
+Today I build **custom WordPress block themes** on top of a **design system in `theme.json`**, and I add **AI** where it saves someone real time, not where it looks good in a pitch deck. No page builders, no CSS frameworks, no plugin soup: clean, documented code that the next developer can read without a map.
 
+My clients are professional services (*Freie Berufe*: practices, law firms, tax advisors, architects) and creators in Germany.
 
-##  Here's a List of some programming languages, Scripts, Software & Tools that I use for Work most of the Time: ##
-<br>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <b>WordPress engineering</b><br>
+      <sub>Block themes and Full Site Editing, custom and dynamic blocks, REST API, WooCommerce, WPCS-clean PHP.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <b>Design systems</b><br>
+      <sub>Tokens for colour, type and spacing, fluid typography, component patterns, WCAG-minded UI that stays editable in the Site Editor.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <b>AI integration</b><br>
+      <sub>LLM APIs, assistants and automations in Python and PHP, from AI-assisted project briefs to content workflows, with privacy in mind.</sub>
+    </td>
+  </tr>
+</table>
+
+### Currently building
+
+<a href="https://morbeusdevelopment.com"><img src="assets/theme-home.webp" alt="Home page of the Morbeus Dev block theme" width="100%"></a>
+
+**Morbeus Dev**, the custom block theme behind [morbeusdevelopment.com](https://morbeusdevelopment.com): a `theme.json` v3 design system, dynamic blocks with small view scripts, an animated scroll story that respects `prefers-reduced-motion`, a full-screen menu overlay with inline search, and zero `!important` in the stylesheet.
+
+![WordPress 7.1+](https://img.shields.io/badge/WordPress-7.1%2B-21759b?style=flat-square&logo=wordpress&logoColor=white)
+![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4?style=flat-square&logo=php&logoColor=white)
+![theme.json v3](https://img.shields.io/badge/theme.json-v3-0f766e?style=flat-square)
+![No page builder](https://img.shields.io/badge/page_builder-none-0f172a?style=flat-square)
+
+<sub>The repository stays private until launch in January 2027.</sub>
+
+### Tech stack
+
+<table>
+  <tr>
+    <td><sub><b>Languages</b></sub></td>
+    <td><img src="https://skillicons.dev/icons?i=python,php,js,html,css&perline=12" alt="Python, PHP, JavaScript, HTML, CSS" height="40"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Web &amp; CMS</b></sub></td>
+    <td><img src="https://skillicons.dev/icons?i=wordpress,react,nextjs,nodejs,sass&perline=12" alt="WordPress, React, Next.js, Node.js, Sass" height="40"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Data &amp; AI</b></sub></td>
+    <td>
+      <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+      <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
+      <img src="https://img.shields.io/badge/scikit--learn-f7931e?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+      <img src="https://img.shields.io/badge/Jupyter-f37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
+      <img src="https://img.shields.io/badge/Streamlit-ff4b4b?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+      <img src="https://img.shields.io/badge/LLM_APIs-0f766e?style=flat-square" alt="LLM APIs">
+    </td>
+  </tr>
+  <tr>
+    <td><sub><b>Tools</b></sub></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,githubactions,mysql,docker,linux,vscode&perline=12" alt="Git, GitHub, GitHub Actions, MySQL, Docker, Linux, VS Code" height="40"></td>
+  </tr>
+</table>
+
+### GitHub activity
 
 <p>
-<img src="https://www.vectorlogo.zone/logos/w3_html5/w3_html5-icon.svg" width="55" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/w3_css/w3_css-icon.svg" width="55" height="55" />&nbsp;
-<img src="https://cdn.cdnlogo.com/logos/j/44/javascript.svg" width="55" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/github/github-icon.svg" width="55" height="55" /> &nbsp;
-<img src="https://www.vectorlogo.zone/logos/gitlab/gitlab-icon.svg" width="55" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/getbootstrap/getbootstrap-icon.svg" width="55" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/npmjs/npmjs-ar21.svg" width="55" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/sass-lang/sass-lang-icon.svg" width="60" height="50" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/reactjs/reactjs-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/angular/angular-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/vuejs/vuejs-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/php/php-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/mysql/mysql-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/mariadb/mariadb-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/mongodb/mongodb-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/apache/apache-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/nginx/nginx-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/wordpress/wordpress-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/shopify/shopify-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/atom_io/atom_io-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" width="45" height="55" />&nbsp;
-<img src="https://www.vectorlogo.zone/logos/slack/slack-icon.svg" width="45" height="45" />&nbsp;
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg">
+    <img src="assets/generated/stats-light.svg" alt="Contribution stats" width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/languages-dark.svg">
+    <img src="assets/generated/languages-light.svg" alt="Languages in my repositories" width="49%">
+  </picture>
 </p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/snake-dark.svg">
+  <img src="assets/generated/snake-light.svg" alt="Contribution graph being eaten by a snake" width="100%">
+</picture>
 
+<sub>No third-party stats service: the cards are drawn every day by a small Python script in this repository (<a href=".github/scripts/build_profile.py"><code>build_profile.py</code></a>, standard library only) from the GitHub GraphQL API, and committed by a <a href=".github/workflows/profile.yml">GitHub Actions workflow</a>.</sub>
 
-[![Github Followers](https://img.shields.io/github/followers/morbeusdesign?label=morbeus&style=social)](https://github.com/MorbeusDesign?tab=followers)
+### Latest writing
 
-![master](https://img.shields.io/github/last-commit/MorbeusDesign/MorbeusDesign/main)
+<!-- ARTICLES:START -->
+- [The Uncomfortable Truth About Coding in the AI Era](https://medium.com/@themorbeus) <sub>· Aug 2026</sub>
+<!-- ARTICLES:END -->
 
+<sub>Pulled daily from my <a href="https://medium.com/@themorbeus">Medium</a> feed.</sub>
 
-## Most liked quotes among Developers
+---
 
-> “Fix the cause, not the Symptom.” 
-
-> “If you think math is hard, try web design.”
-
-> “It’s not a bug. It’s an undocumented feature!”
-
-> “Simplicity is the soul of efficiency.”
-
-> “Digital design is like painting, except the paint never dries.”
-
-
-## <img src = "https://media1.giphy.com/media/JZ40cnfnN11KycrvMF/giphy.gif?cid=ecf05e47a0n3gi1bfqntqmob8g9aid1oyj2wr3ds3mg700bl&rid=giphy.gif" width = '23' /> My Latest Blog posts:
-<!-- BLOG-POST-LIST:START -->
-- [How to Choose The Right Database for Your Application](https://www.morbeusdesign.com/Blog/how-to-choose-the-right-database-for-your-application)
-- [SOLID Principles in Java](https://www.morbeusdesign.com/Blog/solid-principles-in-java)
-- [Introduction to Asynchronous Processing and Message Queues](https://www.morbeusdesign.com/Blog/introduction-to-)
-- [Javascript Clean Code Tips &amp; Good Practices](https://www.morbeusdesign.com/Blog/LanguageXXXXXXX-tips-and-good-practices)
-<!-- BLOG-POST-LIST:END -->
-
-▶ [... view more](https://themorbeusgarden.gatsbyjs.io/topics/)
+<div align="center">
+<sub>Taking on new projects from January 2027 · Freie Berufe and creators in Germany · <a href="https://morbeusdevelopment.com">morbeusdevelopment.com</a></sub>
+</div>
