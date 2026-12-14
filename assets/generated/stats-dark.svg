@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205" role="img" aria-label="GitHub activity: 2 contributions in the last 12 months, current streak 1 days, longest streak 3 days">
+<title>GitHub activity: 2 contributions in the last 12 months, current streak 1 days, longest streak 3 days</title>
+<style>
+  .title { font: 600 15px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  .label { font: 400 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .value { font: 600 22px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; fill: #e6edf3; }
+  .small { font: 400 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .lang  { font: 500 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #e6edf3; }
+  .fade  { opacity: 0; animation: fade .6s ease-out forwards; }
+  .grow  { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: grow .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  .slide { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: slide .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes fade  { to { opacity: 1; } }
+  @keyframes grow  { to { transform: scaleY(1); } }
+  @keyframes slide { to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fade, .grow, .slide { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+<rect x="0.5" y="0.5" width="494" height="204" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text class="title fade" x="24" y="36">Contributions</text>
+<text class="small fade" x="471" y="36" text-anchor="end">8 repositories · 5 stars</text>
+<g class="fade" style="animation-delay:0.10s"><text class="value" x="24" y="78">2</text><text class="label" x="24" y="96">last 12 months</text></g>
+<g class="fade" style="animation-delay:0.18s"><text class="value" x="144" y="78">217</text><text class="label" x="144" y="96">since 2019</text></g>
+<g class="fade" style="animation-delay:0.26s"><text class="value" x="24" y="136">1 d</text><text class="label" x="24" y="154">current streak</text></g>
+<g class="fade" style="animation-delay:0.34s"><text class="value" x="144" y="136">3 d</text><text class="label" x="144" y="154">longest streak</text></g>
+<rect class="grow" style="animation-delay:0.300s" x="272.00" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.312s" x="275.77" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.324s" x="279.55" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.336s" x="283.32" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.348s" x="287.09" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.360s" x="290.87" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.372s" x="294.64" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.384s" x="298.42" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.396s" x="302.19" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.408s" x="305.96" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.420s" x="309.74" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.432s" x="313.51" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.444s" x="317.28" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.456s" x="321.06" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.468s" x="324.83" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.480s" x="328.60" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.492s" x="332.38" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.504s" x="336.15" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.516s" x="339.92" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.528s" x="343.70" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.540s" x="347.47" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.552s" x="351.25" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.564s" x="355.02" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.576s" x="358.79" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.588s" x="362.57" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.600s" x="366.34" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.612s" x="370.11" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.624s" x="373.89" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.636s" x="377.66" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.648s" x="381.43" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.660s" x="385.21" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.672s" x="388.98" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.684s" x="392.75" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.696s" x="396.53" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.708s" x="400.30" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.720s" x="404.08" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.732s" x="407.85" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.744s" x="411.62" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.756s" x="415.40" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.768s" x="419.17" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.780s" x="422.94" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.792s" x="426.72" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.804s" x="430.49" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.816s" x="434.26" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.828s" x="438.04" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.840s" x="441.81" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.852s" x="445.58" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.864s" x="449.36" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.876s" x="453.13" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.888s" x="456.91" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.900s" x="460.68" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.912s" x="464.45" y="166.00" width="2.77" height="2.00" rx="1" fill="#21262d"/>
+<rect class="grow" style="animation-delay:0.924s" x="468.23" y="58.00" width="2.77" height="110.00" rx="1" fill="#2dd4bf"/>
+<text class="small fade" style="animation-delay:.9s" x="272" y="188">52 weeks</text>
+<text class="small fade" style="animation-delay:.9s" x="471" y="188" text-anchor="end">peak 2/week</text>
+</svg>

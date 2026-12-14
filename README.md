@@ -113,7 +113,11 @@ My clients are professional services (*Freie Berufe*: practices, law firms, tax 
 ### Latest writing
 
 <!-- ARTICLES:START -->
-- [The Uncomfortable Truth About Coding in the AI Era](https://medium.com/@themorbeus) <sub>· Aug 2026</sub>
+- [The Uncomfortable Truth About Coding in the AI Era](https://medium.com/morbeus-ai-lab-engineering-dev/the-uncomfortable-truth-about-coding-in-the-ai-era-a4c2cb628392) <sub>· Aug 2026</sub>
+- [The Anatomy of a pd.read_csv() Disaster](https://medium.com/morbeus-data-lab/the-anatomy-of-a-pd-read-csv-disaster-6ed1360902cb) <sub>· Mar 2026</sub>
+- [Dirty data, or dirty thinking?](https://medium.com/morbeus-data-lab/dirty-data-or-dirty-thinking-e5e94f12ad37) <sub>· Feb 2026</sub>
+- [f-Strings in Python for Data Analysis](https://medium.com/morbeus-data-lab/f-strings-in-python-for-data-analysis-6bff214284a7) <sub>· Feb 2026</sub>
+- [The Data Scientist’s Last Stand? How to Work When AI Works.](https://medium.com/morbeus-data-lab/the-data-scientists-last-stand-how-to-work-when-ai-works-f1db51f8eb47) <sub>· Jan 2026</sub>
 <!-- ARTICLES:END -->
 
 <sub>Pulled daily from my <a href="https://medium.com/@themorbeus">Medium</a> feed.</sub>
