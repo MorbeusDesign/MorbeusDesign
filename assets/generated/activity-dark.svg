@@ -35,7 +35,7 @@
 <g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#2dd4bf"/><circle cx="726" cy="42" r="4" fill="#2dd4bf"/><text class="meta" x="860" y="46" text-anchor="end">updated 14 Dec 2026</text></g>
 <g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">2</text><text class="label" x="40.0" y="160">contributions</text></g>
 <g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">217</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
-<g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">1</text><text class="unit" x="478.0" y="138">days</text><text class="label" x="450.0" y="160">current streak</text></g>
+<g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">1</text><text class="unit" x="478.0" y="138">day</text><text class="label" x="450.0" y="160">current streak</text></g>
 <g class="rise" style="animation-delay:0.42s"><text class="value" x="655.0" y="138">3</text><text class="unit" x="683.0" y="138">days</text><text class="label" x="655.0" y="160">longest streak</text></g>
 <text class="month rise" style="animation-delay:.3s" x="48.8" y="197">Dec</text>
 <rect class="cell" style="animation-delay:0.350s" x="48.8" y="206.0" width="12" height="12" rx="3" fill="#1c2430"/>
