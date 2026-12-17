@@ -32,7 +32,7 @@
 <g clip-path="url(#card)"><ellipse cx="60" cy="0" rx="520" ry="300" fill="url(#glow)"/><rect x="0" y="0" width="900" height="3" fill="url(#ink)"/></g>
 <text class="eyebrow rise" x="40" y="46">GITHUB · LAST 12 MONTHS</text>
 <text class="title rise" style="animation-delay:.05s" x="40" y="76">Contribution activity</text>
-<g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#2dd4bf"/><circle cx="726" cy="42" r="4" fill="#2dd4bf"/><text class="meta" x="860" y="46" text-anchor="end">updated 16 Dec 2026</text></g>
+<g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#2dd4bf"/><circle cx="726" cy="42" r="4" fill="#2dd4bf"/><text class="meta" x="860" y="46" text-anchor="end">updated 17 Dec 2026</text></g>
 <g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">5</text><text class="label" x="40.0" y="160">contributions</text></g>
 <g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">117</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
 <g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">0</text><text class="unit" x="478.0" y="138">days</text><text class="label" x="450.0" y="160">current streak</text></g>
@@ -417,6 +417,7 @@
 <rect class="cell" style="animation-delay:1.298s" x="839.2" y="221.2" width="12" height="12" rx="3" fill="#5eead4"/>
 <rect class="cell" style="animation-delay:1.310s" x="839.2" y="236.4" width="12" height="12" rx="3" fill="#1c2430"/>
 <rect class="cell" style="animation-delay:1.322s" x="839.2" y="251.6" width="12" height="12" rx="3" fill="#1c2430"/>
+<rect class="cell" style="animation-delay:1.334s" x="839.2" y="266.8" width="12" height="12" rx="3" fill="#1c2430"/>
 <g class="rise" style="animation-delay:1.2s"><text class="month" x="743" y="334.4" text-anchor="end">less</text>
 <rect x="751" y="324.4" width="12" height="12" rx="3" fill="#1c2430"/>
 <rect x="766" y="324.4" width="12" height="12" rx="3" fill="#134e4a"/>
