@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="GitHub activity: 16 contributions in the last 12 months, current streak 1 day, longest streak 3 days. Languages: JavaScript 39%, TypeScript 28%, PHP 17%, HTML 8%, CSS 7%, Python 2%">
-<title>GitHub activity: 16 contributions in the last 12 months, current streak 1 day, longest streak 3 days. Languages: JavaScript 39%, TypeScript 28%, PHP 17%, HTML 8%, CSS 7%, Python 2%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="GitHub activity: 16 contributions in the last 12 months, current streak 1 day, longest streak 3 days. Languages: PHP 67%, CSS 17%, JavaScript 11%, HTML 3%, TypeScript 2%, Python 1%">
+<title>GitHub activity: 16 contributions in the last 12 months, current streak 1 day, longest streak 3 days. Languages: PHP 67%, CSS 17%, JavaScript 11%, HTML 3%, TypeScript 2%, Python 1%</title>
 <style>
   .eyebrow { font: 600 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: .14em; fill: #2dd4bf; }
   .title   { font: 600 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #f0f6fc; }
@@ -427,20 +427,20 @@
 <rect x="796" y="324.4" width="12" height="12" rx="3" fill="#14b8a6"/>
 <rect x="811" y="324.4" width="12" height="12" rx="3" fill="#5eead4"/>
 <text class="month" x="830" y="334.4">more</text></g>
-<text class="month rise" style="animation-delay:1.2s" x="48.80000000000007" y="334.4">8 repositories · 5 stars</text>
+<text class="month rise" style="animation-delay:1.2s" x="48.80000000000007" y="334.4">13 repositories · 5 stars</text>
 <rect x="40" y="366" width="820" height="8" rx="4" fill="#1c2430"/>
 <g clip-path="url(#bar)">
-<rect class="slide" style="animation-delay:1.00s" x="40.0" y="366" width="322.1" height="8" fill="#f1e05a"/>
-<rect class="slide" style="animation-delay:1.08s" x="361.6" y="366" width="226.7" height="8" fill="#3178c6"/>
-<rect class="slide" style="animation-delay:1.16s" x="587.8" y="366" width="138.3" height="8" fill="#4F5D95"/>
-<rect class="slide" style="animation-delay:1.24s" x="725.6" y="366" width="67.5" height="8" fill="#e34c26"/>
-<rect class="slide" style="animation-delay:1.32s" x="792.7" y="366" width="54.0" height="8" fill="#663399"/>
-<rect class="slide" style="animation-delay:1.40s" x="846.1" y="366" width="14.4" height="8" fill="#3572A5"/>
+<rect class="slide" style="animation-delay:1.00s" x="40.0" y="366" width="548.0" height="8" fill="#4F5D95"/>
+<rect class="slide" style="animation-delay:1.08s" x="587.5" y="366" width="139.6" height="8" fill="#663399"/>
+<rect class="slide" style="animation-delay:1.16s" x="726.6" y="366" width="86.9" height="8" fill="#f1e05a"/>
+<rect class="slide" style="animation-delay:1.24s" x="813.0" y="366" width="22.9" height="8" fill="#e34c26"/>
+<rect class="slide" style="animation-delay:1.32s" x="835.4" y="366" width="14.9" height="8" fill="#3178c6"/>
+<rect class="slide" style="animation-delay:1.40s" x="849.8" y="366" width="10.7" height="8" fill="#3572A5"/>
 </g>
-<g class="rise" style="animation-delay:1.20s"><circle cx="44" cy="396" r="4" fill="#f1e05a"/><text class="lang" x="54" y="400">JavaScript 39%</text></g>
-<g class="rise" style="animation-delay:1.26s"><circle cx="174.8" cy="396" r="4" fill="#3178c6"/><text class="lang" x="184.8" y="400">TypeScript 28%</text></g>
-<g class="rise" style="animation-delay:1.32s"><circle cx="305.6" cy="396" r="4" fill="#4F5D95"/><text class="lang" x="315.6" y="400">PHP 17%</text></g>
-<g class="rise" style="animation-delay:1.38s"><circle cx="386.0" cy="396" r="4" fill="#e34c26"/><text class="lang" x="396.0" y="400">HTML 8%</text></g>
-<g class="rise" style="animation-delay:1.44s"><circle cx="466.4" cy="396" r="4" fill="#663399"/><text class="lang" x="476.4" y="400">CSS 7%</text></g>
-<g class="rise" style="animation-delay:1.50s"><circle cx="539.6" cy="396" r="4" fill="#3572A5"/><text class="lang" x="549.6" y="400">Python 2%</text></g>
+<g class="rise" style="animation-delay:1.20s"><circle cx="44" cy="396" r="4" fill="#4F5D95"/><text class="lang" x="54" y="400">PHP 67%</text></g>
+<g class="rise" style="animation-delay:1.26s"><circle cx="124.4" cy="396" r="4" fill="#663399"/><text class="lang" x="134.4" y="400">CSS 17%</text></g>
+<g class="rise" style="animation-delay:1.32s"><circle cx="204.8" cy="396" r="4" fill="#f1e05a"/><text class="lang" x="214.8" y="400">JavaScript 11%</text></g>
+<g class="rise" style="animation-delay:1.38s"><circle cx="335.6" cy="396" r="4" fill="#e34c26"/><text class="lang" x="345.6" y="400">HTML 3%</text></g>
+<g class="rise" style="animation-delay:1.44s"><circle cx="416.0" cy="396" r="4" fill="#3178c6"/><text class="lang" x="426.0" y="400">TypeScript 2%</text></g>
+<g class="rise" style="animation-delay:1.50s"><circle cx="539.6" cy="396" r="4" fill="#3572A5"/><text class="lang" x="549.6" y="400">Python 1%</text></g>
 </svg>
