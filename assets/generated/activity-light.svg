@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="GitHub activity: 5 contributions in the last 12 months, current streak 0 days, longest streak 3 days. Languages: JavaScript 39%, TypeScript 28%, PHP 17%, HTML 8%, CSS 7%, Python 2%">
-<title>GitHub activity: 5 contributions in the last 12 months, current streak 0 days, longest streak 3 days. Languages: JavaScript 39%, TypeScript 28%, PHP 17%, HTML 8%, CSS 7%, Python 2%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="GitHub activity: 16 contributions in the last 12 months, current streak 1 day, longest streak 3 days. Languages: JavaScript 39%, TypeScript 28%, PHP 17%, HTML 8%, CSS 7%, Python 2%">
+<title>GitHub activity: 16 contributions in the last 12 months, current streak 1 day, longest streak 3 days. Languages: JavaScript 39%, TypeScript 28%, PHP 17%, HTML 8%, CSS 7%, Python 2%</title>
 <style>
   .eyebrow { font: 600 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: .14em; fill: #0d9488; }
   .title   { font: 600 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #0f172a; }
@@ -33,9 +33,9 @@
 <text class="eyebrow rise" x="40" y="46">GITHUB · LAST 12 MONTHS</text>
 <text class="title rise" style="animation-delay:.05s" x="40" y="76">Contribution activity</text>
 <g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#0d9488"/><circle cx="726" cy="42" r="4" fill="#0d9488"/><text class="meta" x="860" y="46" text-anchor="end">updated 19 Dec 2026</text></g>
-<g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">5</text><text class="label" x="40.0" y="160">contributions</text></g>
-<g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">117</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
-<g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">0</text><text class="unit" x="478.0" y="138">days</text><text class="label" x="450.0" y="160">current streak</text></g>
+<g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">16</text><text class="label" x="40.0" y="160">contributions</text></g>
+<g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">128</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
+<g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">1</text><text class="unit" x="478.0" y="138">day</text><text class="label" x="450.0" y="160">current streak</text></g>
 <g class="rise" style="animation-delay:0.42s"><text class="value" x="655.0" y="138">3</text><text class="unit" x="683.0" y="138">days</text><text class="label" x="655.0" y="160">longest streak</text></g>
 <text class="month rise" style="animation-delay:.3s" x="48.8" y="197">Dec</text>
 <rect class="cell" style="animation-delay:0.350s" x="48.8" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -373,14 +373,14 @@
 <text class="month rise" style="animation-delay:.3s" x="748.0" y="197">Nov</text>
 <rect class="cell" style="animation-delay:1.178s" x="748.0" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.190s" x="748.0" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.202s" x="748.0" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.214s" x="748.0" y="251.6" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.202s" x="748.0" y="236.4" width="12" height="12" rx="3" fill="#99f6e4"/>
+<rect class="cell" style="animation-delay:1.214s" x="748.0" y="251.6" width="12" height="12" rx="3" fill="#0d9488"/>
 <rect class="cell" style="animation-delay:1.226s" x="748.0" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.238s" x="748.0" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.250s" x="748.0" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.250s" x="748.0" y="297.2" width="12" height="12" rx="3" fill="#2dd4bf"/>
 <rect class="cell" style="animation-delay:1.196s" x="763.2" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.208s" x="763.2" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.220s" x="763.2" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.220s" x="763.2" y="236.4" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.232s" x="763.2" y="251.6" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.244s" x="763.2" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.256s" x="763.2" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -419,7 +419,7 @@
 <rect class="cell" style="animation-delay:1.322s" x="839.2" y="251.6" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.334s" x="839.2" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.346s" x="839.2" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.358s" x="839.2" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.358s" x="839.2" y="297.2" width="12" height="12" rx="3" fill="#2dd4bf"/>
 <g class="rise" style="animation-delay:1.2s"><text class="month" x="743" y="334.4" text-anchor="end">less</text>
 <rect x="751" y="324.4" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect x="766" y="324.4" width="12" height="12" rx="3" fill="#99f6e4"/>
