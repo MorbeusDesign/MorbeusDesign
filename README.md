@@ -72,7 +72,7 @@ I work across the whole chain: brand and interface design, design systems, front
   </tr>
   <tr>
     <td><b>Data &amp; AI</b></td>
-    <td><img src="https://skillicons.dev/icons?i=python,sklearn&perline=8" alt="Python, scikit-learn" height="40">&nbsp;
+    <td><img src="https://skillicons.dev/icons?i=python,sklearn&perline=8" alt="Python, scikit-learn" height="40"><br>
       <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas" height="20">
       <img src="https://img.shields.io/badge/Jupyter-f37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter" height="20">
       <img src="https://img.shields.io/badge/Streamlit-ff4b4b?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" height="20">
@@ -130,16 +130,18 @@ I work across the whole chain: brand and interface design, design systems, front
 
 ---
 
+<a href="https://www.linkedin.com/in/morbeusdevelopment">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cta-dark.svg">
+    <img src="assets/cta-light.svg" alt="Available for new projects. Let's build something together: freelance, contract or remote role, anywhere in the world. Get in touch." width="100%">
+  </picture>
+</a>
+
 <div align="center">
 
-## Let's build something together
-
-I'm open to **freelance projects**, **contract work** and **remote positions**, anywhere in the world.<br>
 New website, design system, brand refresh, data project or an AI feature for your product: tell me what you need.
 
-<br>
-
-<a href="https://www.linkedin.com/in/morbeusdevelopment"><img src="https://img.shields.io/badge/Message_me_on-LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Message me on LinkedIn" height="36"></a>
-<a href="https://morbeusdevelopment.com"><img src="https://img.shields.io/badge/Visit-morbeusdevelopment.com-0f766e?style=for-the-badge&logo=wordpress&logoColor=white" alt="Visit morbeusdevelopment.com" height="36"></a>
+<a href="https://www.linkedin.com/in/morbeusdevelopment"><img src="https://img.shields.io/badge/Message_me_on-LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Message me on LinkedIn" height="32"></a>
+<a href="https://morbeusdevelopment.com"><img src="https://img.shields.io/badge/Visit-morbeusdevelopment.com-0f766e?style=for-the-badge&logo=wordpress&logoColor=white" alt="Visit morbeusdevelopment.com" height="32"></a>
 
 </div>

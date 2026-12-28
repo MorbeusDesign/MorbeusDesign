@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the animated profile hero (assets/hero-{light,dark}.svg).
+"""Build the animated profile hero and closing banner (assets/{hero,cta}-{light,dark}.svg).
 
 The hero is a single SVG so that logo, name and roles stay aligned at every
 width. GitHub serves README images through a proxy that blocks external
@@ -43,6 +43,10 @@ ROLES = [
 ]
 TAGLINE = "Websites, brands and data products, built with care since 2012."
 RING_TEXT = "MORBEUSDEVELOPMENT.COM · DESIGN · CODE · DATA · AI · "
+CTA_EYEBROW = "AVAILABLE FOR NEW PROJECTS"
+CTA_TITLE = "Let's build something together."
+CTA_TEXT = "Freelance, contract or remote role, anywhere in the world."
+CTA_BUTTON = "Get in touch  →"
 ROLE_SECONDS = 3.2  # each role stays this long, including its fades
 
 THEMES = {
@@ -84,7 +88,7 @@ def embedded_font() -> str:
     font = TTFont(FONT_SOURCE)
     # Pin optical size to a text-friendly value; weights stay variable.
     font = instancer.instantiateVariableFont(font, {"opsz": 32})
-    text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES])
+    text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES, CTA_EYEBROW, CTA_TITLE, CTA_TEXT, CTA_BUTTON])
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["kern", "liga"]
@@ -206,12 +210,65 @@ def render(theme: dict, font_data: str) -> str:
 """
 
 
+def render_cta(theme: dict, font_data: str) -> str:
+    """Closing call-to-action banner; the README wraps it in a link."""
+    width, height = 900, 210
+    view_box, mark = logo_inner(theme["mark"])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(CTA_EYEBROW.title())}. {html.escape(CTA_TITLE)} {html.escape(CTA_TEXT)}">
+<title>{html.escape(CTA_TITLE)}</title>
+<style>
+  @font-face {{ font-family: "Bricolage"; font-weight: 200 800; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
+  text {{ font-family: "Bricolage", "Segoe UI", Helvetica, Arial, sans-serif; }}
+  .eyebrow {{ font-size: 12.5px; font-weight: 600; letter-spacing: .16em; fill: {theme['accent']}; }}
+  .title   {{ font-size: 36px; font-weight: 700; letter-spacing: -.02em; fill: {theme['title']}; }}
+  .text    {{ font-size: 16px; fill: {theme['muted']}; }}
+  .button  {{ font-size: 16px; font-weight: 600; fill: #ffffff; }}
+  .pulse   {{ transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }}
+  .orbit   {{ transform-origin: 780px 105px; animation: spin 18s linear infinite; }}
+  .shine   {{ animation: shine 4s ease-in-out infinite; }}
+  @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .6; }} 70%, 100% {{ transform: scale(3.2); opacity: 0; }} }}
+  @keyframes spin  {{ to {{ transform: rotate(360deg); }} }}
+  @keyframes shine {{ 0%, 60% {{ transform: translateX(-160px); }} 100% {{ transform: translateX(260px); }} }}
+  @media (prefers-reduced-motion: reduce) {{ .pulse, .orbit, .shine {{ animation: none; }} .pulse, .shine {{ opacity: 0; }} }}
+</style>
+<defs>
+  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{theme['accent']}"/><stop offset="1" stop-color="{theme['accent_2']}"/></linearGradient>
+  <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+  <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="disc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="{theme['disc_from']}"/><stop offset="1" stop-color="{theme['disc_to']}"/></radialGradient>
+  <clipPath id="card"><rect x="0" y="0" width="{width}" height="{height}" rx="16"/></clipPath>
+  <clipPath id="btn-clip"><rect x="40" y="140" width="190" height="46" rx="23"/></clipPath>
+</defs>
+<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="16" fill="none" stroke="{theme['line']}"/>
+<rect x="0" y="0" width="{width}" height="3" fill="url(#ink)" clip-path="url(#card)"/>
+
+<circle class="pulse" cx="46" cy="46" r="4.5" fill="{theme['accent']}"/>
+<circle cx="46" cy="46" r="4.5" fill="{theme['accent']}"/>
+<text class="eyebrow" x="60" y="50">{html.escape(CTA_EYEBROW)}</text>
+<text class="title" x="40" y="96">{html.escape(CTA_TITLE)}</text>
+<text class="text" x="40" y="124">{html.escape(CTA_TEXT)}</text>
+
+<rect x="40" y="140" width="190" height="46" rx="23" fill="url(#btn)"/>
+<g clip-path="url(#btn-clip)"><rect class="shine" x="40" y="140" width="80" height="46" fill="url(#gloss)"/></g>
+<text class="button" x="135" y="169" text-anchor="middle">{html.escape(CTA_BUTTON)}</text>
+
+<!-- Small seal echo on the right -->
+<g fill="none" stroke="{theme['line']}"><circle cx="780" cy="105" r="62"/><circle cx="780" cy="105" r="44" stroke-dasharray="2 5"/></g>
+<circle cx="780" cy="105" r="32" fill="url(#disc)" stroke="{theme['disc_edge']}"/>
+<svg x="760" y="90" width="40" height="31" viewBox="{view_box}">{mark}</svg>
+<g class="orbit"><circle cx="842" cy="105" r="5" fill="{theme['planet']}"/><circle cx="736" cy="105" r="3" fill="{theme['electron']}"/></g>
+</svg>
+"""
+
+
 def main() -> None:
     font_data = embedded_font()
     for mode, theme in THEMES.items():
         path = ROOT / "assets" / f"hero-{mode}.svg"
         path.write_text(render(theme, font_data), encoding="utf-8")
         print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1024:.1f} KB")
+        cta = ROOT / "assets" / f"cta-{mode}.svg"
+        cta.write_text(render_cta(theme, font_data), encoding="utf-8")
 
 
 if __name__ == "__main__":
