@@ -103,12 +103,12 @@ I work across the whole chain: brand and interface design, design systems, front
     <td width="50%" valign="middle">
       <a href="https://www.credly.com/badges/9c347586-2e73-4eed-a60d-3e6f716e239c/public_url"><img src="https://images.credly.com/size/220x220/images/f1d0f26d-8960-402a-a426-a1c1b7f00650/image.png" alt="Excel Essentials for Data Analytics badge" width="88" align="left"></a>
       <b><a href="https://www.credly.com/badges/9c347586-2e73-4eed-a60d-3e6f716e239c/public_url">Excel Essentials for Data Analytics</a></b><br>
-      <sub>IBM · issued by Coursera · Jul 2026</sub>
+      <sub>IBM · Coursera</sub><br><sub>Issued Jul 2026</sub>
     </td>
     <td width="50%" valign="middle">
       <a href="https://www.credly.com/badges/f1001240-a0ab-4cc9-912d-45cf62e21245/public_url"><img src="https://images.credly.com/size/220x220/images/5fc2d535-e716-46c4-881a-f4822b8da0e5/Cognitive_Class_-_What_is_Data_Science.png" alt="Data Science Orientation badge" width="88" align="left"></a>
       <b><a href="https://www.credly.com/badges/f1001240-a0ab-4cc9-912d-45cf62e21245/public_url">Data Science Orientation</a></b><br>
-      <sub>IBM · issued by Coursera · Jan 2026</sub>
+      <sub>IBM · Coursera</sub><br><sub>Issued Jan 2026</sub>
     </td>
   </tr>
 </table>
