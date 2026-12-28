@@ -7,14 +7,12 @@
 
 <br>
 
-<a href="https://morbeusdevelopment.com"><img src="https://img.shields.io/badge/morbeusdevelopment.com-0f766e?style=for-the-badge&logo=wordpress&logoColor=white" alt="Website" height="28"></a>
-<a href="https://www.linkedin.com/in/morbeusdevelopment"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" height="28"></a>
-<a href="https://x.com/MorbeusDev"><img src="https://img.shields.io/badge/@MorbeusDev-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" height="28"></a>
-<a href="https://medium.com/@themorbeus"><img src="https://img.shields.io/badge/Medium-12100e?style=for-the-badge&logo=medium&logoColor=white" alt="Medium" height="28"></a>
+<a href="https://morbeusdevelopment.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/website-dark.svg"><img src="assets/links/website-light.svg" alt="morbeusdevelopment.com" height="44"></picture></a>
+<a href="https://www.linkedin.com/in/morbeusdevelopment"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/linkedin-dark.svg"><img src="assets/links/linkedin-light.svg" alt="LinkedIn" height="44"></picture></a>
+<a href="https://www.facebook.com/MorbeusDevelopment"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/facebook-dark.svg"><img src="assets/links/facebook-light.svg" alt="Facebook" height="44"></picture></a>
+<a href="https://medium.com/@themorbeus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/medium-dark.svg"><img src="assets/links/medium-light.svg" alt="Medium" height="44"></picture></a>
 
-<img src="https://img.shields.io/badge/open_to-freelance_·_contract_·_remote-0d9488?style=for-the-badge" alt="Open to freelance, contract and remote work" height="28">
-<img src="https://img.shields.io/badge/clients-worldwide-0369a1?style=for-the-badge" alt="Working with clients worldwide" height="28">
-<img src="https://komarev.com/ghpvc/?username=MorbeusDesign&style=for-the-badge&color=475569&label=profile+views" alt="Profile views" height="28">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg"><img src="assets/status-light.svg" alt="Available for freelance, contract and remote work. Clients worldwide. Building for the web since 2012." height="40"></picture>
 
 </div>
 
@@ -80,7 +78,7 @@ I work across the whole chain: brand and interface design, design systems, front
   </tr>
   <tr>
     <td><b>Design &amp; brand</b></td>
-    <td><img src="https://skillicons.dev/icons?i=figma,ai,ps&perline=8" alt="Figma, Illustrator, Photoshop" height="40"></td>
+    <td><img src="https://skillicons.dev/icons?i=figma&perline=8" alt="Figma" height="40"></td>
   </tr>
   <tr>
     <td><b>DevOps &amp; tools</b></td>
@@ -102,10 +100,20 @@ I work across the whole chain: brand and interface design, design systems, front
 
 <table>
   <tr>
-    <td width="120" align="center"><img src="assets/badges/ibm-excel-essentials-for-data-analytics.png" alt="IBM Excel Essentials for Data Analytics badge" width="96"></td>
-    <td><b>Excel Essentials for Data Analytics</b><br><sub>IBM Developer Skills Network · IBM Digital Credential, powered by Coursera</sub></td>
+    <td width="50%" valign="middle">
+      <a href="https://www.credly.com/badges/9c347586-2e73-4eed-a60d-3e6f716e239c/public_url"><img src="https://images.credly.com/size/220x220/images/f1d0f26d-8960-402a-a426-a1c1b7f00650/image.png" alt="Excel Essentials for Data Analytics badge" width="88" align="left"></a>
+      <b><a href="https://www.credly.com/badges/9c347586-2e73-4eed-a60d-3e6f716e239c/public_url">Excel Essentials for Data Analytics</a></b><br>
+      <sub>IBM · issued by Coursera · Jul 2026</sub>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://www.credly.com/badges/f1001240-a0ab-4cc9-912d-45cf62e21245/public_url"><img src="https://images.credly.com/size/220x220/images/5fc2d535-e716-46c4-881a-f4822b8da0e5/Cognitive_Class_-_What_is_Data_Science.png" alt="Data Science Orientation badge" width="88" align="left"></a>
+      <b><a href="https://www.credly.com/badges/f1001240-a0ab-4cc9-912d-45cf62e21245/public_url">Data Science Orientation</a></b><br>
+      <sub>IBM · issued by Coursera · Jan 2026</sub>
+    </td>
   </tr>
 </table>
+
+<sub>Verified on <a href="https://www.credly.com">Credly</a>.</sub>
 
 ## GitHub activity
 
@@ -141,7 +149,10 @@ I work across the whole chain: brand and interface design, design systems, front
 
 New website, design system, brand refresh, data project or an AI feature for your product: tell me what you need.
 
-<a href="https://www.linkedin.com/in/morbeusdevelopment"><img src="https://img.shields.io/badge/Message_me_on-LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Message me on LinkedIn" height="32"></a>
-<a href="https://morbeusdevelopment.com"><img src="https://img.shields.io/badge/Visit-morbeusdevelopment.com-0f766e?style=for-the-badge&logo=wordpress&logoColor=white" alt="Visit morbeusdevelopment.com" height="32"></a>
+<a href="https://www.linkedin.com/in/morbeusdevelopment"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/linkedin-dark.svg"><img src="assets/links/linkedin-light.svg" alt="Message me on LinkedIn" height="44"></picture></a>
+<a href="https://morbeusdevelopment.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/website-dark.svg"><img src="assets/links/website-light.svg" alt="Visit morbeusdevelopment.com" height="44"></picture></a>
+
+<br><br>
+<img src="https://komarev.com/ghpvc/?username=MorbeusDesign&style=flat-square&color=0d9488&label=profile+views" alt="Profile views">
 
 </div>

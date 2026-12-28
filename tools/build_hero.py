@@ -47,6 +47,21 @@ CTA_EYEBROW = "AVAILABLE FOR NEW PROJECTS"
 CTA_TITLE = "Let's build something together."
 CTA_TEXT = "Freelance, contract or remote role, anywhere in the world."
 CTA_BUTTON = "Get in touch  →"
+
+# Link buttons under the hero: (file slug, label, icon). Each is its own SVG
+# so the README can wrap it in a link.
+LINKS = [
+    ("website", "morbeusdevelopment.com", "mark"),
+    ("linkedin", "LinkedIn", "linkedin"),
+    ("facebook", "Facebook", "facebook"),
+    ("medium", "Medium", "medium"),
+]
+STATUS = [
+    "Available for freelance, contract & remote work",
+    "Clients worldwide",
+    "Building for the web since 2012",
+]
+ICON_DIR = Path(__file__).resolve().parent / "icons"
 ROLE_SECONDS = 3.2  # each role stays this long, including its fades
 
 THEMES = {
@@ -64,6 +79,9 @@ THEMES = {
         "ring_text": "#475569",
         "planet": "#0d9488",
         "electron": "#0369a1",
+        "surface": "#ffffff",
+        "accent_soft": "#f0fdfa",
+        "accent_line": "#99f6e4",
     },
     "dark": {
         "title": "#f0f6fc",
@@ -79,6 +97,9 @@ THEMES = {
         "ring_text": "#9aa4b1",
         "planet": "#2dd4bf",
         "electron": "#38bdf8",
+        "surface": "#161b22",
+        "accent_soft": "#0f2a2a",
+        "accent_line": "#134e4a",
     },
 }
 
@@ -88,7 +109,8 @@ def embedded_font() -> str:
     font = TTFont(FONT_SOURCE)
     # Pin optical size to a text-friendly value; weights stay variable.
     font = instancer.instantiateVariableFont(font, {"opsz": 32})
-    text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES, CTA_EYEBROW, CTA_TITLE, CTA_TEXT, CTA_BUTTON])
+    text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES, CTA_EYEBROW, CTA_TITLE, CTA_TEXT, CTA_BUTTON,
+                    *(label for _, label, _ in LINKS), *STATUS, "in"])
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["kern", "liga"]
@@ -99,6 +121,95 @@ def embedded_font() -> str:
     font.flavor = "woff2"
     font.save(buffer)
     return base64.b64encode(buffer.getvalue()).decode()
+
+
+_METRICS: dict = {}
+
+
+def text_width(text: str, size: float, weight: int = 600) -> float:
+    """Advance width of text in the embedded face, for sizing pills exactly."""
+    if weight not in _METRICS:
+        font = instancer.instantiateVariableFont(TTFont(FONT_SOURCE), {"opsz": 32, "wght": weight})
+        _METRICS[weight] = (font.getBestCmap(), font["hmtx"].metrics, font["head"].unitsPerEm)
+    cmap, metrics, upem = _METRICS[weight]
+    return sum(metrics[cmap[ord(ch)]][0] for ch in text if ord(ch) in cmap) * size / upem
+
+
+def font_face(font_data: str) -> str:
+    return (
+        '@font-face { font-family: "Bricolage"; font-weight: 200 800; '
+        f'src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}\n'
+        '  text { font-family: "Bricolage", "Segoe UI", Helvetica, Arial, sans-serif; }'
+    )
+
+
+def icon(kind: str, x: float, y: float, size: float, theme: dict) -> str:
+    """Brand glyph for a link pill. Facebook and Medium paths come from Simple Icons (CC0)."""
+    if kind == "mark":
+        view_box, mark = logo_inner("#ffffff")
+        return (
+            f'<circle cx="{x + size / 2}" cy="{y + size / 2}" r="{size / 2}" fill="#0f766e"/>'
+            f'<svg x="{x + size * .2}" y="{y + size * .26}" width="{size * .6}" height="{size * .47}" viewBox="{view_box}">{mark}</svg>'
+        )
+    if kind == "linkedin":
+        return (
+            f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4" fill="#0a66c2"/>'
+            f'<text x="{x + size / 2}" y="{y + size * .76}" text-anchor="middle" '
+            f'style="font-size:{size * .68:.1f}px;font-weight:700;fill:#fff">in</text>'
+        )
+    colours = {"facebook": "#0866ff", "medium": theme["title"]}
+    path = re.search(r' d="([^"]+)"', (ICON_DIR / f"{kind}.svg").read_text()).group(1)
+    return (
+        f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24">'
+        f'<path fill="{colours[kind]}" d="{path}"/></svg>'
+    )
+
+
+def render_link(label: str, kind: str, theme: dict, font_data: str) -> str:
+    height, pad, icon_size, gap, size = 44, 18, 20, 10, 15.5
+    width = round(pad + icon_size + gap + text_width(label, size) + pad + 2)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label)}">
+<style>
+  {font_face(font_data)}
+  .label {{ font-size: {size}px; font-weight: 600; fill: {theme['title']}; }}
+</style>
+<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{height / 2 - .5}" fill="{theme['surface']}" stroke="{theme['line']}"/>
+{icon(kind, pad, (height - icon_size) / 2, icon_size, theme)}
+<text class="label" x="{pad + icon_size + gap}" y="{height / 2 + size * .35:.1f}">{html.escape(label)}</text>
+</svg>
+"""
+
+
+def render_status(theme: dict, font_data: str) -> str:
+    """One strip with the availability facts; the first item carries a live dot."""
+    height, size, sep = 40, 14, 34
+    widths = [text_width(item, size, 500) for item in STATUS]
+    width = round(24 + 16 + sum(widths) + sep * (len(STATUS) - 1) + 24)
+    parts, x = [], 24.0
+    cy = height / 2
+    parts.append(f'<circle class="pulse" cx="{x + 4}" cy="{cy}" r="4" fill="{theme["accent"]}"/>')
+    parts.append(f'<circle cx="{x + 4}" cy="{cy}" r="4" fill="{theme["accent"]}"/>')
+    x += 16
+    for index, (item, item_width) in enumerate(zip(STATUS, widths)):
+        cls = "strong" if index == 0 else "item"
+        parts.append(f'<text class="{cls}" x="{x:.1f}" y="{cy + size * .35:.1f}">{html.escape(item)}</text>')
+        x += item_width
+        if index < len(STATUS) - 1:
+            parts.append(f'<circle cx="{x + sep / 2:.1f}" cy="{cy}" r="1.6" fill="{theme["tick"]}"/>')
+            x += sep
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape('. '.join(STATUS))}">
+<style>
+  {font_face(font_data)}
+  .item   {{ font-size: {size}px; font-weight: 500; fill: {theme['muted']}; }}
+  .strong {{ font-size: {size}px; font-weight: 500; fill: {theme['accent']}; }}
+  .pulse  {{ transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }}
+  @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .6; }} 70%, 100% {{ transform: scale(3.2); opacity: 0; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .pulse {{ animation: none; opacity: 0; }} }}
+</style>
+<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{height / 2 - .5}" fill="{theme['accent_soft']}" stroke="{theme['accent_line']}"/>
+{chr(10).join(parts)}
+</svg>
+"""
 
 
 def logo_inner(color: str) -> tuple[str, str]:
@@ -269,6 +380,11 @@ def main() -> None:
         print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1024:.1f} KB")
         cta = ROOT / "assets" / f"cta-{mode}.svg"
         cta.write_text(render_cta(theme, font_data), encoding="utf-8")
+        (ROOT / "assets" / f"status-{mode}.svg").write_text(render_status(theme, font_data), encoding="utf-8")
+        links_dir = ROOT / "assets" / "links"
+        links_dir.mkdir(exist_ok=True)
+        for slug, label, kind in LINKS:
+            (links_dir / f"{slug}-{mode}.svg").write_text(render_link(label, kind, theme, font_data), encoding="utf-8")
 
 
 if __name__ == "__main__":
