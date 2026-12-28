@@ -105,6 +105,24 @@ class Stats:
 
 
 @dataclass
+class RepoActivity:
+    name: str  # "owner/repo", or "" for a private repository
+    commits: int
+
+
+@dataclass
+class Breakdown:
+    """What the last 12 months of contributions were made of."""
+    commits: int
+    pull_requests: int
+    issues: int
+    reviews: int
+    new_repos: int
+    repos: list[RepoActivity]  # most commits first
+    private_repos: int  # repositories with commits that stay unnamed
+
+
+@dataclass
 class Language:
     name: str
     color: str
@@ -173,6 +191,52 @@ query ($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 
+BREAKDOWN_QUERY = """
+query ($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+      totalPullRequestContributions
+      totalIssueContributions
+      totalPullRequestReviewContributions
+      totalRepositoryContributions
+      commitContributionsByRepository(maxRepositories: 25) {
+        repository { nameWithOwner isPrivate }
+        contributions { totalCount }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch_breakdown(login: str, token: str, start: dt.datetime, end: dt.datetime) -> Breakdown:
+    data = graphql(
+        BREAKDOWN_QUERY,
+        {"login": login, "from": start.isoformat(), "to": end.isoformat()},
+        token,
+    )["user"]["contributionsCollection"]
+    repos = sorted(
+        (
+            # Private repositories are counted but never named on the public panel.
+            RepoActivity("" if item["repository"]["isPrivate"] else item["repository"]["nameWithOwner"],
+                         item["contributions"]["totalCount"])
+            for item in data["commitContributionsByRepository"]
+        ),
+        key=lambda repo: repo.commits,
+        reverse=True,
+    )
+    return Breakdown(
+        commits=data["totalCommitContributions"],
+        pull_requests=data["totalPullRequestContributions"],
+        issues=data["totalIssueContributions"],
+        reviews=data["totalPullRequestReviewContributions"],
+        new_repos=data["totalRepositoryContributions"],
+        repos=repos,
+        private_repos=sum(1 for repo in repos if not repo.name),
+    )
+
+
 def fetch_calendar(login: str, token: str, start: dt.datetime, end: dt.datetime) -> list[tuple[dt.date, int]]:
     """Return (date, count) pairs for one window of at most a year."""
     data = graphql(
@@ -188,7 +252,7 @@ def fetch_calendar(login: str, token: str, start: dt.datetime, end: dt.datetime)
     ]
 
 
-def fetch_github(login: str, token: str) -> tuple[Stats, list[Language]]:
+def fetch_github(login: str, token: str) -> tuple[Stats, list[Language], Breakdown]:
     profile = graphql(PROFILE_QUERY, {"login": login}, token)["user"]
     created = dt.datetime.fromisoformat(profile["createdAt"].replace("Z", "+00:00"))
     now = dt.datetime.now(dt.timezone.utc)
@@ -220,7 +284,8 @@ def fetch_github(login: str, token: str) -> tuple[Stats, list[Language]]:
         grid=grid,
         grid_start=grid_start,
     )
-    return stats, aggregate_languages(repos["nodes"])
+    breakdown = fetch_breakdown(login, token, now - dt.timedelta(days=365), now)
+    return stats, aggregate_languages(repos["nodes"]), breakdown
 
 
 def current_streak(days: list[tuple[dt.date, int]], today: dt.date) -> int:
@@ -320,7 +385,11 @@ def update_readme(articles: list[Article]) -> None:
 
 
 def plural(count: int, word: str) -> str:
-    return word if count == 1 else f"{word}s"
+    if count == 1:
+        return word
+    if word.endswith("y") and word[-2] not in "aeiou":
+        return f"{word[:-1]}ies"
+    return f"{word}s"
 
 
 def heat_level(count: int, peak: int) -> int:
@@ -330,7 +399,7 @@ def heat_level(count: int, peak: int) -> int:
     return min(4, 1 + int(3 * count / max(peak, 1)))
 
 
-def render_activity(stats: Stats, languages: list[Language], theme: dict, updated: dt.date) -> str:
+def render_activity(stats: Stats, languages: list[Language], breakdown: Breakdown, theme: dict, updated: dt.date) -> str:
     """One full-width panel: headline numbers, a year heatmap and the language mix.
 
     Motion (CSS keyframes work inside SVGs that GitHub serves as images):
@@ -338,7 +407,7 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
     language bar slides open and a status dot pulses. Everything is static
     for visitors who prefer reduced motion.
     """
-    width, height = 900, 430
+    width, height = 900, 600
     pad = 40
     sans, mono = FONT_SANS, FONT_MONO
 
@@ -350,6 +419,9 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
   .unit    {{ font: 600 16px {mono}; fill: {theme['muted']}; }}
   .label   {{ font: 400 12.5px {sans}; fill: {theme['muted']}; }}
   .month   {{ font: 400 10.5px {sans}; fill: {theme['muted']}; }}
+  .section {{ font: 600 11px {sans}; letter-spacing: .12em; fill: {theme['muted']}; }}
+  .row     {{ font: 500 13px {sans}; fill: {theme['text']}; }}
+  .count   {{ font: 600 13px {mono}; fill: {theme['text']}; }}
   .lang    {{ font: 500 12.5px {sans}; fill: {theme['text']}; }}
   .rise    {{ opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }}
   .cell    {{ opacity: 0; animation: pop .45s ease-out forwards; }}
@@ -372,8 +444,7 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
         f'<clipPath id="bar"><rect x="{pad}" y="{height - 64}" width="{width - 2 * pad}" height="8" rx="4"/></clipPath>',
         "</defs>",
         f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="{theme["bg"]}" stroke="{theme["border"]}"/>',
-        f'<g clip-path="url(#card)"><ellipse cx="60" cy="0" rx="520" ry="300" fill="url(#glow)"/>'
-        f'<rect x="0" y="0" width="{width}" height="3" fill="url(#ink)"/></g>',
+        f'<g clip-path="url(#card)"><ellipse cx="60" cy="0" rx="520" ry="300" fill="url(#glow)"/></g>',
     ]
 
     # Header.
@@ -451,6 +522,58 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
         f"{stats.repos} repositories · {stats.stars} stars</text>"
     )
 
+    # Breakdown: contribution types on the left, busiest repositories on the right.
+    top = legend_y + 50
+    half = (width - 2 * pad - 48) / 2
+    parts.append(f'<line x1="{pad}" y1="{top - 26}" x2="{width - pad}" y2="{top - 26}" stroke="{theme["border"]}"/>')
+    parts.append(f'<text class="section rise" style="animation-delay:1.3s" x="{pad}" y="{top}">CONTRIBUTION MIX</text>')
+    kinds = [
+        ("Commits", breakdown.commits),
+        ("Pull requests", breakdown.pull_requests),
+        ("Issues", breakdown.issues),
+        ("Code reviews", breakdown.reviews),
+    ]
+    peak_kind = max((count for _, count in kinds), default=0) or 1
+    track_x, track_w = pad + 112, half - 112 - 44
+    for index, (name, count) in enumerate(kinds):
+        y = top + 26 + index * 26
+        bar = track_w * count / peak_kind
+        parts.append(
+            f'<g class="rise" style="animation-delay:{1.35 + index * 0.06:.2f}s">'
+            f'<text class="row" x="{pad}" y="{y + 4}">{name}</text>'
+            f'<rect x="{track_x}" y="{y - 4}" width="{track_w:.1f}" height="6" rx="3" fill="{theme["track"]}"/>'
+            + (f'<rect class="slide" style="animation-delay:{1.45 + index * 0.08:.2f}s" x="{track_x}" y="{y - 4}" '
+               f'width="{max(bar, 6):.1f}" height="6" rx="3" fill="url(#ink)"/>' if count else "")
+            + f'<text class="count" x="{pad + half}" y="{y + 4}" text-anchor="end">{count}</text></g>'
+        )
+
+    rx0 = pad + half + 48
+    parts.append(f'<text class="section rise" style="animation-delay:1.3s" x="{rx0}" y="{top}">COMMITS BY REPOSITORY</text>')
+    shown = [repo for repo in breakdown.repos if repo.name][:3]
+    private_commits = sum(repo.commits for repo in breakdown.repos if not repo.name)
+    # Every repository is the user's own, so the owner prefix adds nothing.
+    rows = [(repo.name.split("/", 1)[-1], repo.commits) for repo in shown]
+    if breakdown.private_repos:
+        rows.append((f"{breakdown.private_repos} private {plural(breakdown.private_repos, 'repository')}", private_commits))
+    rows = sorted(rows, key=lambda row: row[1], reverse=True)[:4]
+    peak_repo = max((commits for _, commits in rows), default=0) or 1
+    for index, (name, commits) in enumerate(rows):
+        y = top + 26 + index * 26
+        bar = (half - 236 - 40) * commits / peak_repo
+        parts.append(
+            f'<g class="rise" style="animation-delay:{1.4 + index * 0.06:.2f}s">'
+            f'<text class="row" x="{rx0}" y="{y + 4}">{html.escape(name)}</text>'
+            f'<rect x="{rx0 + 236}" y="{y - 4}" width="{half - 236 - 40:.1f}" height="6" rx="3" fill="{theme["track"]}"/>'
+            f'<rect class="slide" style="animation-delay:{1.5 + index * 0.08:.2f}s" x="{rx0 + 236}" y="{y - 4}" '
+            f'width="{max(bar, 6):.1f}" height="6" rx="3" fill="{theme["levels"][3]}"/>'
+            f'<text class="count" x="{width - pad}" y="{y + 4}" text-anchor="end">{commits}</text></g>'
+        )
+    if breakdown.new_repos:
+        parts.append(
+            f'<text class="month rise" style="animation-delay:1.7s" x="{rx0}" y="{top + 26 + 4 * 26 + 2}">'
+            f'{breakdown.new_repos} new {plural(breakdown.new_repos, "repository")} created this year</text>'
+        )
+
     # Language mix.
     total = sum(lang.size for lang in languages) or 1
     bar_y = height - 64
@@ -481,6 +604,8 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
         f"current streak {stats.current_streak} {plural(stats.current_streak, 'day')}, "
         f"longest streak {stats.longest_streak} {plural(stats.longest_streak, 'day')}. Languages: "
         + ", ".join(f"{lang.name} {100 * lang.size / total:.0f}%" for lang in languages)
+        + f". {breakdown.commits} commits, {breakdown.pull_requests} pull requests, "
+        f"{breakdown.issues} issues, {breakdown.reviews} code reviews."
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -494,7 +619,7 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
 # --------------------------------------------------------------------------- #
 
 
-def sample_data() -> tuple[Stats, list[Language]]:
+def sample_data() -> tuple[Stats, list[Language], Breakdown]:
     today = dt.date.today()
     counts = {
         today - dt.timedelta(days=offset): (offset * 7) % 9 if (offset // 9) % 4 else 0
@@ -509,25 +634,31 @@ def sample_data() -> tuple[Stats, list[Language]]:
         Language("CSS", "#663399", 18000),
         Language("HTML", "#e34c26", 9000),
     ]
-    return stats, languages
+    breakdown = Breakdown(
+        commits=67, pull_requests=21, issues=1, reviews=0, new_repos=4,
+        repos=[RepoActivity("MorbeusDesign/morbeus-devtools", 26), RepoActivity("", 17),
+               RepoActivity("MorbeusDesign/MorbeusDesign", 9), RepoActivity("", 4)],
+        private_repos=2,
+    )
+    return stats, languages, breakdown
 
 
 def main() -> int:
     login = os.environ.get("GH_USER", "MorbeusDesign")
     if os.environ.get("SAMPLE") == "1":
-        stats, languages = sample_data()
+        stats, languages, breakdown = sample_data()
     else:
         token = os.environ.get("GH_TOKEN")
         if not token:
             print("GH_TOKEN is not set", file=sys.stderr)
             return 1
-        stats, languages = fetch_github(login, token)
+        stats, languages, breakdown = fetch_github(login, token)
         update_readme(fetch_articles(os.environ.get("MEDIUM_USER", "themorbeus")))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today()
     for mode, theme in THEMES.items():
-        svg = render_activity(stats, languages, theme, today)
+        svg = render_activity(stats, languages, breakdown, theme, today)
         (OUT_DIR / f"activity-{mode}.svg").write_text(svg, encoding="utf-8")
     print(f"Rendered activity panel for {login}: {stats.contributions_year} contributions in the last year")
     return 0
