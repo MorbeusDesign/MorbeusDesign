@@ -1,96 +1,113 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-mark-dark.svg">
-  <img src="assets/logo-mark-light.svg" alt="Morbeus Dev logo" width="84">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Fabio Trupia, Morbeus Development: WordPress custom themes, design systems, brand design, full-stack development, data analysis and AI integration" width="100%">
 </picture>
 
-# Fabio Trupia · Morbeus Dev
-
-<a href="https://morbeusdevelopment.com">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=20&duration=3200&pause=900&color=14B8A6&center=true&vCenter=true&width=560&height=40&lines=Custom+WordPress+block+themes;Design+systems+in+theme.json;AI+integration+that+does+real+work;Python+%C2%B7+PHP+%C2%B7+JavaScript" alt="Custom WordPress block themes, design systems in theme.json, AI integration, Python, PHP and JavaScript">
-</a>
-
-[![Website](https://img.shields.io/badge/morbeusdevelopment.com-0f766e?style=flat-square&logo=wordpress&logoColor=white)](https://morbeusdevelopment.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/morbeusdevelopment)
-[![X](https://img.shields.io/badge/@MorbeusDev-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/MorbeusDev)
-[![Medium](https://img.shields.io/badge/Medium-12100e?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@themorbeus)
 <br>
-![Based in Cologne](https://img.shields.io/badge/based_in-Cologne,_DE-475569?style=flat-square)
-![Building for the web since 2012](https://img.shields.io/badge/building_for_the_web-since_2012-475569?style=flat-square)
-![Profile views](https://komarev.com/ghpvc/?username=MorbeusDesign&style=flat-square&color=0d9488&label=profile+views)
+
+<a href="https://morbeusdevelopment.com"><img src="https://img.shields.io/badge/morbeusdevelopment.com-0f766e?style=for-the-badge&logo=wordpress&logoColor=white" alt="Website" height="28"></a>
+<a href="https://www.linkedin.com/in/morbeusdevelopment"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" height="28"></a>
+<a href="https://x.com/MorbeusDev"><img src="https://img.shields.io/badge/@MorbeusDev-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" height="28"></a>
+<a href="https://medium.com/@themorbeus"><img src="https://img.shields.io/badge/Medium-12100e?style=for-the-badge&logo=medium&logoColor=white" alt="Medium" height="28"></a>
+
+<img src="https://img.shields.io/badge/open_to-freelance_·_contract_·_remote-0d9488?style=for-the-badge" alt="Open to freelance, contract and remote work" height="28">
+<img src="https://img.shields.io/badge/clients-worldwide-0369a1?style=for-the-badge" alt="Working with clients worldwide" height="28">
+<img src="https://komarev.com/ghpvc/?username=MorbeusDesign&style=for-the-badge&color=475569&label=profile+views" alt="Profile views" height="28">
 
 </div>
 
 ---
 
-### About
+## About
 
-I'm Fabio, an independent web developer from Cologne. I wrote my first HTML page in 1995, when there was no CSS to speak of, and I've been building websites professionally since 2012, first as **Morbeus Design**, now as **Morbeus Development**.
+I'm Fabio, an independent developer and designer from Cologne. I wrote my first HTML page in 1995, back when CSS was still a rumour, and I've been designing and building for the web professionally since 2012, first as **Morbeus Design**, today as **[Morbeus Development](https://morbeusdevelopment.com)**.
 
-Today I build **custom WordPress block themes** on top of a **design system in `theme.json`**, and I add **AI** where it saves someone real time, not where it looks good in a pitch deck. No page builders, no CSS frameworks, no plugin soup: clean, documented code that the next developer can read without a map.
+I work across the whole chain: brand and interface design, design systems, front end and back end, data analysis and AI integration. One person who understands every layer means fewer handovers, fewer surprises and code that the next developer can read without a map. I work with clients and teams **worldwide**, remotely and in English, Italian or German.
 
-My clients are professional services (*Freie Berufe*: practices, law firms, tax advisors, architects) and creators in Germany.
+## What I do
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <b>WordPress engineering</b><br>
-      <sub>Block themes and Full Site Editing, custom and dynamic blocks, REST API, WooCommerce, WPCS-clean PHP.</sub>
+      <h4>WordPress Custom Themes</h4>
+      Block themes and Full Site Editing, custom and dynamic blocks, plugins, REST API and WooCommerce. No page builders, WPCS-clean PHP.
     </td>
     <td width="33%" valign="top">
-      <b>Design systems</b><br>
-      <sub>Tokens for colour, type and spacing, fluid typography, component patterns, WCAG-minded UI that stays editable in the Site Editor.</sub>
+      <h4>Design Systems</h4>
+      Tokens for colour, type and spacing, fluid typography and component libraries that stay consistent from Figma to production.
     </td>
     <td width="33%" valign="top">
-      <b>AI integration</b><br>
-      <sub>LLM APIs, assistants and automations in Python and PHP, from AI-assisted project briefs to content workflows, with privacy in mind.</sub>
+      <h4>Brand Design</h4>
+      Logos, visual identities and brand guidelines that carry over cleanly into the product and the website.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>Full-Stack Development</h4>
+      React, Next.js and Astro on the front end, PHP, Node.js and Python on the back end, with SQL databases and clean APIs.
+    </td>
+    <td width="33%" valign="top">
+      <h4>Data Analysis</h4>
+      Python, pandas and Jupyter for cleaning, analysing and visualising data, from one-off reports to Streamlit dashboards.
+    </td>
+    <td width="33%" valign="top">
+      <h4>AI Integration</h4>
+      LLM APIs, assistants and automations wired into real workflows, with attention to privacy, cost and reliability.
     </td>
   </tr>
 </table>
 
-### Currently building
+## Tech stack
+
+<table>
+  <tr>
+    <td width="170"><b>Front end</b></td>
+    <td><img src="https://skillicons.dev/icons?i=html,css,sass,js,ts,react,nextjs,astro&perline=8" alt="HTML, CSS, Sass, JavaScript, TypeScript, React, Next.js, Astro" height="40"></td>
+  </tr>
+  <tr>
+    <td><b>Back end &amp; CMS</b></td>
+    <td><img src="https://skillicons.dev/icons?i=php,wordpress,nodejs,python,mysql&perline=8" alt="PHP, WordPress, Node.js, Python, MySQL" height="40"></td>
+  </tr>
+  <tr>
+    <td><b>Data &amp; AI</b></td>
+    <td><img src="https://skillicons.dev/icons?i=python,sklearn&perline=8" alt="Python, scikit-learn" height="40">&nbsp;
+      <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas" height="20">
+      <img src="https://img.shields.io/badge/Jupyter-f37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter" height="20">
+      <img src="https://img.shields.io/badge/Streamlit-ff4b4b?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" height="20">
+      <img src="https://img.shields.io/badge/LLM_APIs-0f766e?style=flat-square" alt="LLM APIs" height="20"></td>
+  </tr>
+  <tr>
+    <td><b>Design &amp; brand</b></td>
+    <td><img src="https://skillicons.dev/icons?i=figma,ai,ps&perline=8" alt="Figma, Illustrator, Photoshop" height="40"></td>
+  </tr>
+  <tr>
+    <td><b>DevOps &amp; tools</b></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,linux,vscode&perline=8" alt="Git, GitHub, GitHub Actions, Docker, Linux, VS Code" height="40"></td>
+  </tr>
+</table>
+
+## Currently building
 
 <a href="https://morbeusdevelopment.com"><img src="assets/theme-home.webp" alt="Home page of the Morbeus Dev block theme" width="100%"></a>
 
-**Morbeus Dev**, the custom block theme behind [morbeusdevelopment.com](https://morbeusdevelopment.com): a `theme.json` v3 design system, dynamic blocks with small view scripts, an animated scroll story that respects `prefers-reduced-motion`, a full-screen menu overlay with inline search, and zero `!important` in the stylesheet.
+**Morbeus Dev**, the custom WordPress block theme behind [morbeusdevelopment.com](https://morbeusdevelopment.com): a `theme.json` v3 design system, dynamic blocks with small view scripts, an animated scroll story that respects `prefers-reduced-motion`, a full-screen menu overlay with inline search, and zero `!important` in the stylesheet.
 
-![WordPress 7.1+](https://img.shields.io/badge/WordPress-7.1%2B-21759b?style=flat-square&logo=wordpress&logoColor=white)
-![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4?style=flat-square&logo=php&logoColor=white)
-![theme.json v3](https://img.shields.io/badge/theme.json-v3-0f766e?style=flat-square)
-![No page builder](https://img.shields.io/badge/page_builder-none-0f172a?style=flat-square)
+<img src="https://img.shields.io/badge/WordPress-7.1%2B-21759b?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress 7.1+" height="20"> <img src="https://img.shields.io/badge/PHP-8.3%2B-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+" height="20"> <img src="https://img.shields.io/badge/theme.json-v3-0f766e?style=flat-square" alt="theme.json v3" height="20"> <img src="https://img.shields.io/badge/page_builder-none-0f172a?style=flat-square" alt="No page builder" height="20">
 
 <sub>The repository stays private until launch in January 2027.</sub>
 
-### Tech stack
+## Certifications
 
 <table>
   <tr>
-    <td><sub><b>Languages</b></sub></td>
-    <td><img src="https://skillicons.dev/icons?i=python,php,js,html,css&perline=12" alt="Python, PHP, JavaScript, HTML, CSS" height="40"></td>
-  </tr>
-  <tr>
-    <td><sub><b>Web &amp; CMS</b></sub></td>
-    <td><img src="https://skillicons.dev/icons?i=wordpress,react,nextjs,nodejs,sass&perline=12" alt="WordPress, React, Next.js, Node.js, Sass" height="40"></td>
-  </tr>
-  <tr>
-    <td><sub><b>Data &amp; AI</b></sub></td>
-    <td>
-      <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
-      <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
-      <img src="https://img.shields.io/badge/scikit--learn-f7931e?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
-      <img src="https://img.shields.io/badge/Jupyter-f37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
-      <img src="https://img.shields.io/badge/Streamlit-ff4b4b?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
-      <img src="https://img.shields.io/badge/LLM_APIs-0f766e?style=flat-square" alt="LLM APIs">
-    </td>
-  </tr>
-  <tr>
-    <td><sub><b>Tools</b></sub></td>
-    <td><img src="https://skillicons.dev/icons?i=git,github,githubactions,mysql,docker,linux,vscode&perline=12" alt="Git, GitHub, GitHub Actions, MySQL, Docker, Linux, VS Code" height="40"></td>
+    <td width="120" align="center"><img src="assets/badges/ibm-excel-essentials-for-data-analytics.png" alt="IBM Excel Essentials for Data Analytics badge" width="96"></td>
+    <td><b>Excel Essentials for Data Analytics</b><br><sub>IBM Developer Skills Network · IBM Digital Credential, powered by Coursera</sub></td>
   </tr>
 </table>
 
-### GitHub activity
+## GitHub activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
@@ -99,7 +116,7 @@ My clients are professional services (*Freie Berufe*: practices, law firms, tax 
 
 <sub>No third-party stats service: this panel is drawn every day by a small Python script in this repository (<a href=".github/scripts/build_profile.py"><code>build_profile.py</code></a>, standard library only) from the GitHub GraphQL API, and committed by a <a href=".github/workflows/profile.yml">GitHub Actions workflow</a>.</sub>
 
-### Latest writing
+## Latest writing
 
 <!-- ARTICLES:START -->
 - [The Uncomfortable Truth About Coding in the AI Era](https://medium.com/morbeus-ai-lab-engineering-dev/the-uncomfortable-truth-about-coding-in-the-ai-era-a4c2cb628392) <sub>· Aug 2026</sub>
@@ -114,5 +131,15 @@ My clients are professional services (*Freie Berufe*: practices, law firms, tax 
 ---
 
 <div align="center">
-<sub>Taking on new projects from January 2027 · Freie Berufe and creators in Germany · <a href="https://morbeusdevelopment.com">morbeusdevelopment.com</a></sub>
+
+## Let's build something together
+
+I'm open to **freelance projects**, **contract work** and **remote positions**, anywhere in the world.<br>
+New website, design system, brand refresh, data project or an AI feature for your product: tell me what you need.
+
+<br>
+
+<a href="https://www.linkedin.com/in/morbeusdevelopment"><img src="https://img.shields.io/badge/Message_me_on-LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Message me on LinkedIn" height="36"></a>
+<a href="https://morbeusdevelopment.com"><img src="https://img.shields.io/badge/Visit-morbeusdevelopment.com-0f766e?style=for-the-badge&logo=wordpress&logoColor=white" alt="Visit morbeusdevelopment.com" height="36"></a>
+
 </div>

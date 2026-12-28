@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Build the animated profile hero (assets/hero-{light,dark}.svg).
+
+The hero is a single SVG so that logo, name and roles stay aligned at every
+width. GitHub serves README images through a proxy that blocks external
+requests, so the typeface is subset to the characters actually used and
+embedded as a base64 WOFF2.
+
+Run locally after changing texts or colours (needs: pip install fonttools brotli):
+
+    python3 tools/build_hero.py
+"""
+
+from __future__ import annotations
+
+import base64
+import html
+import io
+import math
+import re
+from pathlib import Path
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+
+ROOT = Path(__file__).resolve().parents[1]
+FONT_SOURCE = ROOT / "assets" / "fonts" / "BricolageGrotesque-Variable.woff2"
+LOGO_SOURCE = ROOT / "assets" / "logo-mark-light.svg"
+
+WIDTH, HEIGHT = 900, 320
+CX, CY = 168, 160  # centre of the seal
+
+EYEBROW = "MORBEUS DEVELOPMENT · COLOGNE · WORKING WORLDWIDE"
+NAME = "Fabio Trupia"
+ROLES = [
+    "WordPress Custom Themes Expert",
+    "Design System Expert",
+    "Brand Designer",
+    "Full-Stack Developer",
+    "Data Analysis Expert",
+    "AI Integration Expert",
+]
+TAGLINE = "Websites, brands and data products, built with care since 2012."
+RING_TEXT = "MORBEUSDEVELOPMENT.COM · DESIGN · CODE · DATA · AI · "
+ROLE_SECONDS = 3.2  # each role stays this long, including its fades
+
+THEMES = {
+    "light": {
+        "title": "#0f172a",
+        "muted": "#566579",
+        "accent": "#0d9488",
+        "accent_2": "#0369a1",
+        "line": "#cbd5e1",
+        "tick": "#94a3b8",
+        "disc_from": "#1e293b",
+        "disc_to": "#0f172a",
+        "disc_edge": "#334155",
+        "mark": "#f8fafc",
+        "ring_text": "#475569",
+        "planet": "#0d9488",
+        "electron": "#0369a1",
+    },
+    "dark": {
+        "title": "#f0f6fc",
+        "muted": "#8b949e",
+        "accent": "#2dd4bf",
+        "accent_2": "#38bdf8",
+        "line": "#30363d",
+        "tick": "#484f58",
+        "disc_from": "#2a3441",
+        "disc_to": "#0d1117",
+        "disc_edge": "#3d4a5c",
+        "mark": "#f0f6fc",
+        "ring_text": "#9aa4b1",
+        "planet": "#2dd4bf",
+        "electron": "#38bdf8",
+    },
+}
+
+
+def embedded_font() -> str:
+    """Subset the variable font to the hero's characters; keep the weight axis."""
+    font = TTFont(FONT_SOURCE)
+    # Pin optical size to a text-friendly value; weights stay variable.
+    font = instancer.instantiateVariableFont(font, {"opsz": 32})
+    text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES])
+    options = subset.Options()
+    options.flavor = "woff2"
+    options.layout_features = ["kern", "liga"]
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(text=text)
+    subsetter.subset(font)
+    buffer = io.BytesIO()
+    font.flavor = "woff2"
+    font.save(buffer)
+    return base64.b64encode(buffer.getvalue()).decode()
+
+
+def logo_inner(color: str) -> tuple[str, str]:
+    """Return the mark's viewBox and inner markup, recoloured."""
+    source = LOGO_SOURCE.read_text(encoding="utf-8")
+    view_box = re.search(r'viewBox="([^"]+)"', source).group(1)
+    inner = re.search(r"<svg[^>]*>(.*)</svg>", source, re.S).group(1)
+    inner = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', f'fill="{color}"', inner)
+    # Prefix clip-path ids so they cannot clash with ids of the hero itself.
+    inner = inner.replace('id="l"', 'id="mark-l"').replace('id="r"', 'id="mark-r"')
+    inner = inner.replace("url(#l)", "url(#mark-l)").replace("url(#r)", "url(#mark-r)")
+    return view_box, inner
+
+
+def ticks(radius: float, count: int, color: str) -> str:
+    lines = []
+    for index in range(count):
+        angle = 2 * math.pi * index / count
+        length = 7 if index % 5 == 0 else 3.5
+        x1, y1 = CX + radius * math.cos(angle), CY + radius * math.sin(angle)
+        x2, y2 = CX + (radius - length) * math.cos(angle), CY + (radius - length) * math.sin(angle)
+        lines.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}"/>')
+    return f'<g stroke="{color}" stroke-width="1" stroke-linecap="round">{"".join(lines)}</g>'
+
+
+def render(theme: dict, font_data: str) -> str:
+    view_box, mark = logo_inner(theme["mark"])
+    cycle = ROLE_SECONDS * len(ROLES)
+    share = 100 / len(ROLES)  # percentage of the cycle owned by one role
+    fade = share * 0.12
+
+    roles_svg = "\n".join(
+        f'<text class="role" x="372" y="214" style="animation-delay:{index * ROLE_SECONDS:.1f}s">'
+        f"{html.escape(role)}</text>"
+        for index, role in enumerate(ROLES)
+    )
+
+    # The ring text runs along a circle path; textLength makes it close
+    # seamlessly whatever the font metrics are.
+    ring_r = 98
+    ring_len = 2 * math.pi * ring_r
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="Fabio Trupia, Morbeus Development: {html.escape(', '.join(ROLES))}">
+<title>Fabio Trupia · Morbeus Development</title>
+<style>
+  @font-face {{ font-family: "Bricolage"; font-weight: 200 800; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
+  text {{ font-family: "Bricolage", "Segoe UI", Helvetica, Arial, sans-serif; }}
+  .eyebrow {{ font-size: 12.5px; font-weight: 600; letter-spacing: .16em; fill: {theme['accent']}; }}
+  .name    {{ font-size: 60px; font-weight: 700; letter-spacing: -.025em; fill: {theme['title']}; }}
+  .role    {{ font-size: 27px; font-weight: 600; letter-spacing: -.01em; fill: url(#ink); opacity: 0;
+             animation: role {cycle:.1f}s linear infinite; }}
+  .tagline {{ font-size: 16px; font-weight: 400; fill: {theme['muted']}; }}
+  .ring    {{ font-size: 10.5px; font-weight: 600; letter-spacing: .2em; fill: {theme['ring_text']}; }}
+  .spin-cw  {{ transform-origin: {CX}px {CY}px; animation: spin 60s linear infinite; }}
+  .spin-ccw {{ transform-origin: {CX}px {CY}px; animation: spin 45s linear infinite reverse; }}
+  .orbit-a  {{ transform-origin: {CX}px {CY}px; animation: spin 14s linear infinite; }}
+  .orbit-b  {{ transform-origin: {CX}px {CY}px; animation: spin 22s linear infinite reverse; }}
+  .orbit-c  {{ transform-origin: {CX}px {CY}px; animation: spin 9s linear infinite; }}
+  .breathe  {{ transform-origin: {CX}px {CY}px; animation: breathe 6s ease-in-out infinite; }}
+  .intro    {{ opacity: 0; animation: intro .9s cubic-bezier(.2,.7,.2,1) forwards; }}
+  @keyframes spin    {{ to {{ transform: rotate(360deg); }} }}
+  @keyframes breathe {{ 50% {{ transform: scale(1.025); }} }}
+  @keyframes intro   {{ from {{ opacity: 0; transform: translateY(10px); }} to {{ opacity: 1; transform: none; }} }}
+  @keyframes role {{
+    0%   {{ opacity: 0; transform: translateY(10px); }}
+    {fade:.2f}%  {{ opacity: 1; transform: none; }}
+    {share - fade:.2f}% {{ opacity: 1; transform: none; }}
+    {share:.2f}% {{ opacity: 0; transform: translateY(-10px); }}
+    100% {{ opacity: 0; }}
+  }}
+  @media (prefers-reduced-motion: reduce) {{
+    .spin-cw, .spin-ccw, .orbit-a, .orbit-b, .orbit-c, .breathe, .intro, .role {{ animation: none; opacity: 1; transform: none; }}
+    .role ~ .role {{ opacity: 0; }}
+  }}
+</style>
+<defs>
+  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{theme['accent']}"/><stop offset="1" stop-color="{theme['accent_2']}"/></linearGradient>
+  <radialGradient id="disc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="{theme['disc_from']}"/><stop offset="1" stop-color="{theme['disc_to']}"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="{theme['planet']}" stop-opacity=".55"/><stop offset="1" stop-color="{theme['planet']}" stop-opacity="0"/></radialGradient>
+  <path id="ring-path" d="M {CX - ring_r} {CY} a {ring_r} {ring_r} 0 1 1 {2 * ring_r} 0 a {ring_r} {ring_r} 0 1 1 {-2 * ring_r} 0"/>
+</defs>
+
+<!-- Seal: static guide rings, rotating tick ring and text, orbiting dots -->
+<g fill="none" stroke="{theme['line']}" stroke-width="1">
+  <circle cx="{CX}" cy="{CY}" r="150" stroke-dasharray="2 6"/>
+  <circle cx="{CX}" cy="{CY}" r="134"/>
+  <circle cx="{CX}" cy="{CY}" r="84"/>
+  <line x1="{CX - 158}" y1="{CY}" x2="{CX - 140}" y2="{CY}"/><line x1="{CX + 140}" y1="{CY}" x2="{CX + 158}" y2="{CY}"/>
+  <line x1="{CX}" y1="{CY - 158}" x2="{CX}" y2="{CY - 140}"/><line x1="{CX}" y1="{CY + 140}" x2="{CX}" y2="{CY + 158}"/>
+</g>
+<g class="spin-cw">{ticks(124, 120, theme['tick'])}</g>
+<g class="spin-ccw"><text class="ring"><textPath href="#ring-path" textLength="{ring_len - 4:.1f}" lengthAdjust="spacing">{html.escape(RING_TEXT)}</textPath></text></g>
+
+<g class="breathe">
+  <circle cx="{CX}" cy="{CY}" r="76" fill="url(#disc)" stroke="{theme['disc_edge']}" stroke-width="1"/>
+  <svg x="{CX - 46}" y="{CY - 36}" width="92" height="71" viewBox="{view_box}">{mark}</svg>
+</g>
+
+<g class="orbit-a"><circle cx="{CX + 134}" cy="{CY}" r="12" fill="url(#glow)"/><circle cx="{CX + 134}" cy="{CY}" r="4.5" fill="{theme['planet']}"/></g>
+<g class="orbit-b"><circle cx="{CX - 150}" cy="{CY}" r="3" fill="{theme['electron']}"/></g>
+<g class="orbit-c"><circle cx="{CX}" cy="{CY - 84}" r="2.6" fill="{theme['planet']}"/></g>
+
+<!-- Text -->
+<text class="eyebrow intro" x="372" y="96">{html.escape(EYEBROW)}</text>
+<text class="name intro" x="368" y="160" style="animation-delay:.1s">{html.escape(NAME)}</text>
+{roles_svg}
+<text class="tagline intro" x="372" y="252" style="animation-delay:.3s">{html.escape(TAGLINE)}</text>
+</svg>
+"""
+
+
+def main() -> None:
+    font_data = embedded_font()
+    for mode, theme in THEMES.items():
+        path = ROOT / "assets" / f"hero-{mode}.svg"
+        path.write_text(render(theme, font_data), encoding="utf-8")
+        print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1024:.1f} KB")
+
+
+if __name__ == "__main__":
+    main()
