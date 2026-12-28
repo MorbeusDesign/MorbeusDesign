@@ -93,7 +93,32 @@ I work across the whole chain: brand and interface design, design systems, front
   </tr>
 </table>
 
-<sub>Verified on <a href="https://www.credly.com">Credly</a>.</sub>
+<table>
+  <tr><th align="left">Area</th><th align="left">Certificate</th><th align="left">Issued by</th><th align="left">Year</th></tr>
+  <tr><td><b>Web</b></td><td><a href="https://verify.w3schools.com/1MK9KPL0CD">Certified PHP Developer</a></td><td>W3Schools</td><td>2022</td></tr>
+  <tr><td></td><td><a href="https://freecodecamp.org/certification/morbeus/responsive-web-design">Responsive Web Design</a> <sub>· ~300 h</sub></td><td>freeCodeCamp</td><td>2022</td></tr>
+  <tr><td><b>Data</b></td><td><a href="https://freecodecamp.org/certification/morbeus/data-analysis-with-python-v7">Data Analysis with Python</a> <sub>· ~300 h</sub></td><td>freeCodeCamp</td><td>2023</td></tr>
+  <tr><td></td><td><a href="https://freecodecamp.org/certification/morbeus/scientific-computing-with-python-v7">Scientific Computing with Python</a> <sub>· ~300 h</sub></td><td>freeCodeCamp</td><td>2023</td></tr>
+  <tr><td></td><td><a href="https://coursera.org/verify/8YIUTX9IH4VN">Databases and SQL for Data Science with Python</a></td><td>IBM · Coursera</td><td>2026</td></tr>
+  <tr><td></td><td><a href="https://coursera.org/verify/JPBCG8ZAIGEC">Data Science Methodology</a></td><td>IBM · Coursera</td><td>2026</td></tr>
+  <tr><td><b>Python</b></td><td>Python, data structures &amp; databases <sub>· 4 courses:</sub> <a href="https://coursera.org/verify/SWDKQDADLQMP">Programming for Everybody</a>, <a href="https://coursera.org/verify/LQCXJYTCZZ6T">Python Data Structures</a>, <a href="https://coursera.org/verify/JEYNWZ388NC4">Using Python to Access Web Data</a>, <a href="https://coursera.org/verify/Q2UWEZYW2TQJ">Using Databases with Python</a></td><td>University of Michigan · Coursera</td><td>2023</td></tr>
+</table>
+
+<details>
+<summary><b>Show all certificates</b></summary>
+<br>
+
+| Certificate | Issued by | Year |
+|---|---|---|
+| [Tools for Data Science](https://coursera.org/verify/CWRCR10E34PN) | IBM · Coursera | 2026 |
+| [What is Data Science?](https://coursera.org/verify/9HX95WR1S1D2) | IBM · Coursera | 2026 |
+| [Introduction to Data Analytics](https://coursera.org/verify/B98BQD5CODFQ) | IBM · Coursera | 2026 |
+| [Excel Basics for Data Analysis](https://coursera.org/verify/KTIS3LE7S4MA) | IBM · Coursera | 2026 |
+| Introduction to SQL | DataCamp | 2026 |
+
+</details>
+
+<sub>Badges verified on <a href="https://www.credly.com">Credly</a>; every other title links to the issuer's own verification page.</sub>
 
 ## GitHub activity
 
