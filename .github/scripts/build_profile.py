@@ -58,7 +58,7 @@ THEMES = {
         "title": "#0f172a",
         "text": "#1e293b",
         "muted": "#566579",
-        "accent": "#0d9488",
+        "accent": "#0f766e",
         "accent_2": "#0369a1",
         "glow": "#2dd4bf",
         "glow_opacity": "0.16",

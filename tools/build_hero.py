@@ -3,7 +3,7 @@
 
 The hero is a single SVG so that logo, name and roles stay aligned at every
 width. GitHub serves README images through a proxy that blocks external
-requests, so the typeface is subset to the characters actually used and
+requests, so the typeface (Geist, OFL) is subset to the characters actually used and
 embedded as a base64 WOFF2.
 
 Run locally after changing texts or colours (needs: pip install fonttools brotli):
@@ -25,7 +25,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT_SOURCE = ROOT / "assets" / "fonts" / "BricolageGrotesque-Variable.woff2"
+FONT_SOURCE = ROOT / "assets" / "fonts" / "Geist-Variable.woff2"
 LOGO_SOURCE = ROOT / "assets" / "logo-mark-light.svg"
 
 WIDTH, HEIGHT = 900, 320
@@ -68,18 +68,20 @@ THEMES = {
     "light": {
         "title": "#0f172a",
         "muted": "#566579",
-        "accent": "#0d9488",
+        "accent": "#0f766e",  # 5.4:1 on white, AA for small text
         "accent_2": "#0369a1",
         "line": "#cbd5e1",
         "tick": "#94a3b8",
-        "disc_from": "#1e293b",
-        "disc_to": "#0f172a",
-        "disc_edge": "#334155",
-        "mark": "#f8fafc",
+        "disc_from": "#000000",
+        "disc_to": "#000000",
+        "disc_edge": "#000000",
+        "mark": "#ffffff",
         "ring_text": "#475569",
         "planet": "#0d9488",
         "electron": "#0369a1",
         "surface": "#ffffff",
+        "logo_disc": "#000000",
+        "logo_ink": "#ffffff",
         "accent_soft": "#f0fdfa",
         "accent_line": "#99f6e4",
     },
@@ -90,14 +92,16 @@ THEMES = {
         "accent_2": "#38bdf8",
         "line": "#30363d",
         "tick": "#484f58",
-        "disc_from": "#2a3441",
-        "disc_to": "#0d1117",
-        "disc_edge": "#3d4a5c",
-        "mark": "#f0f6fc",
+        "disc_from": "#000000",
+        "disc_to": "#000000",
+        "disc_edge": "#3d444d",
+        "mark": "#ffffff",
         "ring_text": "#9aa4b1",
         "planet": "#2dd4bf",
         "electron": "#38bdf8",
         "surface": "#161b22",
+        "logo_disc": "#ffffff",
+        "logo_ink": "#000000",
         "accent_soft": "#0f2a2a",
         "accent_line": "#134e4a",
     },
@@ -107,8 +111,6 @@ THEMES = {
 def embedded_font() -> str:
     """Subset the variable font to the hero's characters; keep the weight axis."""
     font = TTFont(FONT_SOURCE)
-    # Pin optical size to a text-friendly value; weights stay variable.
-    font = instancer.instantiateVariableFont(font, {"opsz": 32})
     text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES, CTA_EYEBROW, CTA_TITLE, CTA_TEXT, CTA_BUTTON,
                     *(label for _, label, _ in LINKS), *STATUS, "in"])
     options = subset.Options()
@@ -129,7 +131,7 @@ _METRICS: dict = {}
 def text_width(text: str, size: float, weight: int = 600) -> float:
     """Advance width of text in the embedded face, for sizing pills exactly."""
     if weight not in _METRICS:
-        font = instancer.instantiateVariableFont(TTFont(FONT_SOURCE), {"opsz": 32, "wght": weight})
+        font = instancer.instantiateVariableFont(TTFont(FONT_SOURCE), {"wght": weight})
         _METRICS[weight] = (font.getBestCmap(), font["hmtx"].metrics, font["head"].unitsPerEm)
     cmap, metrics, upem = _METRICS[weight]
     return sum(metrics[cmap[ord(ch)]][0] for ch in text if ord(ch) in cmap) * size / upem
@@ -137,18 +139,19 @@ def text_width(text: str, size: float, weight: int = 600) -> float:
 
 def font_face(font_data: str) -> str:
     return (
-        '@font-face { font-family: "Bricolage"; font-weight: 200 800; '
+        '@font-face { font-family: "Geist"; font-weight: 100 900; '
         f'src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}\n'
-        '  text { font-family: "Bricolage", "Segoe UI", Helvetica, Arial, sans-serif; }'
+        '  text { font-family: "Geist", "Segoe UI", Helvetica, Arial, sans-serif; }'
     )
 
 
 def icon(kind: str, x: float, y: float, size: float, theme: dict) -> str:
     """Brand glyph for a link pill. Facebook and Medium paths come from Simple Icons (CC0)."""
     if kind == "mark":
-        view_box, mark = logo_inner("#ffffff")
+        disc, ink = theme["logo_disc"], theme["logo_ink"]
+        view_box, mark = logo_inner(ink)
         return (
-            f'<circle cx="{x + size / 2}" cy="{y + size / 2}" r="{size / 2}" fill="#0f766e"/>'
+            f'<circle cx="{x + size / 2}" cy="{y + size / 2}" r="{size / 2}" fill="{disc}"/>'
             f'<svg x="{x + size * .2}" y="{y + size * .26}" width="{size * .6}" height="{size * .47}" viewBox="{view_box}">{mark}</svg>'
         )
     if kind == "linkedin":
@@ -255,8 +258,8 @@ def render(theme: dict, font_data: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="Fabio Trupia, Morbeus Development: {html.escape(', '.join(ROLES))}">
 <title>Fabio Trupia · Morbeus Development</title>
 <style>
-  @font-face {{ font-family: "Bricolage"; font-weight: 200 800; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
-  text {{ font-family: "Bricolage", "Segoe UI", Helvetica, Arial, sans-serif; }}
+  @font-face {{ font-family: "Geist"; font-weight: 100 900; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
+  text {{ font-family: "Geist", "Segoe UI", Helvetica, Arial, sans-serif; }}
   .eyebrow {{ font-size: 12.5px; font-weight: 600; letter-spacing: .16em; fill: {theme['accent']}; }}
   .name    {{ font-size: 60px; font-weight: 700; letter-spacing: -.025em; fill: {theme['title']}; }}
   .role    {{ font-size: 27px; font-weight: 600; letter-spacing: -.01em; fill: url(#ink); opacity: 0;
@@ -328,8 +331,8 @@ def render_cta(theme: dict, font_data: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(CTA_EYEBROW.title())}. {html.escape(CTA_TITLE)} {html.escape(CTA_TEXT)}">
 <title>{html.escape(CTA_TITLE)}</title>
 <style>
-  @font-face {{ font-family: "Bricolage"; font-weight: 200 800; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
-  text {{ font-family: "Bricolage", "Segoe UI", Helvetica, Arial, sans-serif; }}
+  @font-face {{ font-family: "Geist"; font-weight: 100 900; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
+  text {{ font-family: "Geist", "Segoe UI", Helvetica, Arial, sans-serif; }}
   .eyebrow {{ font-size: 12.5px; font-weight: 600; letter-spacing: .16em; fill: {theme['accent']}; }}
   .title   {{ font-size: 36px; font-weight: 700; letter-spacing: -.02em; fill: {theme['title']}; }}
   .text    {{ font-size: 16px; fill: {theme['muted']}; }}
