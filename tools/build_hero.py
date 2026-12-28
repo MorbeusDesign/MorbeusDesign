@@ -62,6 +62,16 @@ STATUS = [
     "Building for the web since 2012",
 ]
 ICON_DIR = Path(__file__).resolve().parent / "icons"
+
+# "What I do" cards: (title, description, icon).
+SERVICES = [
+    ("WordPress Custom Themes", "Block themes and Full Site Editing, custom and dynamic blocks, plugins, REST API and WooCommerce. No page builders, WPCS-clean PHP.", "wordpress"),
+    ("Design Systems", "Tokens for colour, type and spacing, fluid typography and component libraries that stay consistent from Figma to production.", "grid"),
+    ("Brand Design", "Logos, visual identities and brand guidelines that carry over cleanly into the product and the website.", "shapes"),
+    ("Full-Stack Development", "React, Next.js and Astro on the front end, PHP, Node.js and Python on the back end, with SQL databases and clean APIs.", "code"),
+    ("Data Analysis", "Python, pandas and Jupyter for cleaning, analysing and visualising data, from one-off reports to Streamlit dashboards.", "chart"),
+    ("AI Integration", "LLM APIs, assistants and automations wired into real workflows, with attention to privacy, cost and reliability.", "spark"),
+]
 ROLE_SECONDS = 3.2  # each role stays this long, including its fades
 
 THEMES = {
@@ -82,6 +92,10 @@ THEMES = {
         "surface": "#ffffff",
         "logo_disc": "#000000",
         "logo_ink": "#ffffff",
+        "card_line": "#e2e8f0",
+        "shadow": "#0f172a",
+        "shadow_near": ".06",
+        "shadow_far": ".10",
         "accent_soft": "#f0fdfa",
         "accent_line": "#99f6e4",
     },
@@ -102,6 +116,10 @@ THEMES = {
         "surface": "#161b22",
         "logo_disc": "#ffffff",
         "logo_ink": "#000000",
+        "card_line": "#30363d",
+        "shadow": "#000000",
+        "shadow_near": ".5",
+        "shadow_far": ".55",
         "accent_soft": "#0f2a2a",
         "accent_line": "#134e4a",
     },
@@ -112,7 +130,8 @@ def embedded_font() -> str:
     """Subset the variable font to the hero's characters; keep the weight axis."""
     font = TTFont(FONT_SOURCE)
     text = "".join([EYEBROW, NAME, TAGLINE, RING_TEXT, *ROLES, CTA_EYEBROW, CTA_TITLE, CTA_TEXT, CTA_BUTTON,
-                    *(label for _, label, _ in LINKS), *STATUS, "in"])
+                    *(label for _, label, _ in LINKS), *STATUS, "in",
+                    *(title + text for title, text, _ in SERVICES)])
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["kern", "liga"]
@@ -211,6 +230,83 @@ def render_status(theme: dict, font_data: str) -> str:
 </style>
 <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{height / 2 - .5}" fill="{theme['accent_soft']}" stroke="{theme['accent_line']}"/>
 {chr(10).join(parts)}
+</svg>
+"""
+
+
+def wrap(text: str, size: float, max_width: float, weight: int = 400) -> list[str]:
+    lines, line = [], ""
+    for word in text.split():
+        candidate = f"{line} {word}".strip()
+        if text_width(candidate, size, weight) <= max_width or not line:
+            line = candidate
+        else:
+            lines.append(line)
+            line = word
+    return lines + [line]
+
+
+def service_icon(kind: str, x: float, y: float, colour: str) -> str:
+    """24px line icons, drawn in the accent colour."""
+    g = f'<g transform="translate({x} {y})" fill="none" stroke="{colour}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    shapes = {
+        "grid": '<rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><circle cx="18" cy="18" r="4"/>',
+        "shapes": '<path d="M12 2 L17 10 H7 Z"/><circle cx="6.5" cy="17.5" r="4.5"/><rect x="13" y="13" width="9" height="9" rx="1.5"/>',
+        "code": '<path d="M8 6 L2 12 L8 18"/><path d="M16 6 L22 12 L16 18"/><path d="M14 3 L10 21"/>',
+        "chart": '<path d="M3 21 H21"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="3" width="3" height="15"/>',
+        "spark": '<path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/><path d="M19 2 V6 M17 4 H21"/>',
+    }
+    if kind == "wordpress":
+        path = re.search(r' d="([^"]+)"', (ICON_DIR / "wordpress.svg").read_text()).group(1)
+        return f'<svg x="{x}" y="{y}" width="24" height="24" viewBox="0 0 24 24"><path fill="{colour}" d="{path}"/></svg>'
+    return g + shapes[kind] + "</g>"
+
+
+def render_services(theme: dict, font_data: str) -> str:
+    """Six raised cards, three per row, with a soft drop shadow."""
+    columns, card_w, gap, margin = 3, 276, 18, 12
+    inner = card_w - 48
+    # Every card gets the height of the longest description.
+    most_lines = max(len(wrap(text, 14, inner)) for _, text, _ in SERVICES)
+    card_h = 126 + (most_lines - 1) * 21 + 30
+    width = margin * 2 + columns * card_w + (columns - 1) * gap
+    rows = math.ceil(len(SERVICES) / columns)
+    height = margin * 2 + rows * card_h + (rows - 1) * gap + 8
+    cards = []
+    for index, (title, text, kind) in enumerate(SERVICES):
+        cx = margin + (index % columns) * (card_w + gap)
+        cy = margin + (index // columns) * (card_h + gap)
+        lines = wrap(text, 14, inner)
+        body = "".join(
+            f'<tspan x="{cx + 24}" dy="{0 if n == 0 else 21}">{html.escape(line)}</tspan>'
+            for n, line in enumerate(lines)
+        )
+        cards.append(
+            f'<g class="card" style="animation-delay:{index * 0.08:.2f}s">'
+            f'<rect x="{cx}" y="{cy}" width="{card_w}" height="{card_h}" rx="16" fill="{theme["surface"]}" stroke="{theme["card_line"]}" filter="url(#lift)"/>'
+            f'<rect x="{cx + 24}" y="{cy + 24}" width="44" height="44" rx="12" fill="{theme["accent_soft"]}" stroke="{theme["accent_line"]}"/>'
+            f'{service_icon(kind, cx + 34, cy + 34, theme["accent"])}'
+            f'<text class="title" x="{cx + 24}" y="{cy + 98}">{html.escape(title)}</text>'
+            f'<text class="body" x="{cx + 24}" y="{cy + 126}">{body}</text></g>'
+        )
+    label = ". ".join(f"{title}: {text}" for title, text, _ in SERVICES)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label)}">
+<title>What I do</title>
+<style>
+  {font_face(font_data)}
+  .title {{ font-size: 17px; font-weight: 600; letter-spacing: -.01em; fill: {theme['title']}; }}
+  .body  {{ font-size: 14px; font-weight: 400; fill: {theme['muted']}; }}
+  .card  {{ opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }}
+  @keyframes rise {{ from {{ opacity: 0; transform: translateY(10px); }} to {{ opacity: 1; transform: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; opacity: 1; }} }}
+</style>
+<defs>
+  <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="{theme['shadow']}" flood-opacity="{theme['shadow_near']}"/>
+    <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="{theme['shadow']}" flood-opacity="{theme['shadow_far']}"/>
+  </filter>
+</defs>
+{chr(10).join(cards)}
 </svg>
 """
 
@@ -383,6 +479,7 @@ def main() -> None:
         print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1024:.1f} KB")
         cta = ROOT / "assets" / f"cta-{mode}.svg"
         cta.write_text(render_cta(theme, font_data), encoding="utf-8")
+        (ROOT / "assets" / f"services-{mode}.svg").write_text(render_services(theme, font_data), encoding="utf-8")
         (ROOT / "assets" / f"status-{mode}.svg").write_text(render_status(theme, font_data), encoding="utf-8")
         links_dir = ROOT / "assets" / "links"
         links_dir.mkdir(exist_ok=True)

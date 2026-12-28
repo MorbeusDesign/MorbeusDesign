@@ -26,36 +26,10 @@ I work across the whole chain: brand and interface design, design systems, front
 
 ## What I do
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h4>WordPress Custom Themes</h4>
-      Block themes and Full Site Editing, custom and dynamic blocks, plugins, REST API and WooCommerce. No page builders, WPCS-clean PHP.
-    </td>
-    <td width="33%" valign="top">
-      <h4>Design Systems</h4>
-      Tokens for colour, type and spacing, fluid typography and component libraries that stay consistent from Figma to production.
-    </td>
-    <td width="33%" valign="top">
-      <h4>Brand Design</h4>
-      Logos, visual identities and brand guidelines that carry over cleanly into the product and the website.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <h4>Full-Stack Development</h4>
-      React, Next.js and Astro on the front end, PHP, Node.js and Python on the back end, with SQL databases and clean APIs.
-    </td>
-    <td width="33%" valign="top">
-      <h4>Data Analysis</h4>
-      Python, pandas and Jupyter for cleaning, analysing and visualising data, from one-off reports to Streamlit dashboards.
-    </td>
-    <td width="33%" valign="top">
-      <h4>AI Integration</h4>
-      LLM APIs, assistants and automations wired into real workflows, with attention to privacy, cost and reliability.
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/services-dark.svg">
+  <img src="assets/services-light.svg" alt="What I do. WordPress Custom Themes: block themes and Full Site Editing, custom and dynamic blocks, plugins, REST API and WooCommerce, no page builders, WPCS-clean PHP. Design Systems: tokens for colour, type and spacing, fluid typography and component libraries that stay consistent from Figma to production. Brand Design: logos, visual identities and brand guidelines that carry over cleanly into the product and the website. Full-Stack Development: React, Next.js and Astro on the front end, PHP, Node.js and Python on the back end, with SQL databases and clean APIs. Data Analysis: Python, pandas and Jupyter for cleaning, analysing and visualising data, from one-off reports to Streamlit dashboards. AI Integration: LLM APIs, assistants and automations wired into real workflows, with attention to privacy, cost and reliability." width="100%">
+</picture>
 
 ## Tech stack
 
