@@ -336,7 +336,9 @@ def aggregate_languages(repos: list[dict]) -> list[Language]:
         merged.values(),
         key=lambda lang: (lang.name in LOW_PRIORITY_LANGUAGES, -lang.size),
     )
-    top = ranked[:LANGUAGE_LIMIT]
+    total = sum(lang.size for lang in ranked) or 1
+    # Hide traces that would read as "0%" in the legend.
+    top = [lang for lang in ranked if lang.size / total >= 0.005][:LANGUAGE_LIMIT]
     return sorted(top, key=lambda lang: -lang.size)
 
 
