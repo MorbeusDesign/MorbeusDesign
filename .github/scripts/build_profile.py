@@ -58,7 +58,7 @@ THEMES = {
         "title": "#0f172a",
         "text": "#1e293b",
         "muted": "#566579",
-        "accent": "#0d9488",
+        "accent": "#0f766e",
         "accent_2": "#0369a1",
         "glow": "#2dd4bf",
         "glow_opacity": "0.16",
@@ -413,13 +413,23 @@ def render_activity(stats: Stats, languages: list[Language], theme: dict, update
     gx = (width - grid_w) / 2
     gy = 206
     peak = max((c for week in stats.grid for c in week), default=0)
-    last_month = None
+    # Month labels sit on the first week of each month; a label that would
+    # collide with the next one (the partial month at the left edge) is dropped.
+    starts = [
+        w for w in range(len(stats.grid))
+        if w == 0 or (stats.grid_start + dt.timedelta(weeks=w)).month
+        != (stats.grid_start + dt.timedelta(weeks=w - 1)).month
+    ]
+    labels = [w for i, w in enumerate(starts) if i + 1 == len(starts) or starts[i + 1] - w >= 3]
+    for w in labels:
+        if w < len(stats.grid) - 2:
+            month = stats.grid_start + dt.timedelta(weeks=w)
+            parts.append(
+                f'<text class="month rise" style="animation-delay:.3s" x="{gx + w * (cell + gap):.1f}" '
+                f'y="{gy - 9}">{month:%b}</text>'
+            )
     for w, week in enumerate(stats.grid):
         x = gx + w * (cell + gap)
-        week_start = stats.grid_start + dt.timedelta(weeks=w)
-        if week_start.month != last_month and w < len(stats.grid) - 2:
-            parts.append(f'<text class="month rise" style="animation-delay:.3s" x="{x:.1f}" y="{gy - 9}">{week_start:%b}</text>')
-            last_month = week_start.month
         for d, count in enumerate(week):
             if count < 0:
                 continue

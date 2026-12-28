@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="GitHub activity: 84 contributions in the last 12 months, current streak 0 days, longest streak 7 days. Languages: PHP 58%, JavaScript 18%, CSS 12%, Python 10%, TypeScript 1%, VBScript 0%">
 <title>GitHub activity: 84 contributions in the last 12 months, current streak 0 days, longest streak 7 days. Languages: PHP 58%, JavaScript 18%, CSS 12%, Python 10%, TypeScript 1%, VBScript 0%</title>
 <style>
-  .eyebrow { font: 600 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: .14em; fill: #0d9488; }
+  .eyebrow { font: 600 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: .14em; fill: #0f766e; }
   .title   { font: 600 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #0f172a; }
   .meta    { font: 400 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #566579; }
   .value   { font: 700 34px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; fill: url(#ink); }
@@ -23,7 +23,7 @@
   }
 </style>
 <defs>
-<linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+<linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
 <radialGradient id="glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.16"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
 <clipPath id="card"><rect x="1" y="1" width="898" height="428" rx="14"/></clipPath>
 <clipPath id="bar"><rect x="40" y="366" width="820" height="8" rx="4"/></clipPath>
@@ -32,12 +32,23 @@
 <g clip-path="url(#card)"><ellipse cx="60" cy="0" rx="520" ry="300" fill="url(#glow)"/><rect x="0" y="0" width="900" height="3" fill="url(#ink)"/></g>
 <text class="eyebrow rise" x="40" y="46">GITHUB · LAST 12 MONTHS</text>
 <text class="title rise" style="animation-delay:.05s" x="40" y="76">Contribution activity</text>
-<g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#0d9488"/><circle cx="726" cy="42" r="4" fill="#0d9488"/><text class="meta" x="860" y="46" text-anchor="end">updated 28 Dec 2026</text></g>
+<g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#0f766e"/><circle cx="726" cy="42" r="4" fill="#0f766e"/><text class="meta" x="860" y="46" text-anchor="end">updated 28 Dec 2026</text></g>
 <g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">84</text><text class="label" x="40.0" y="160">contributions</text></g>
 <g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">196</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
 <g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">0</text><text class="unit" x="478.0" y="138">days</text><text class="label" x="450.0" y="160">current streak</text></g>
 <g class="rise" style="animation-delay:0.42s"><text class="value" x="655.0" y="138">7</text><text class="unit" x="683.0" y="138">days</text><text class="label" x="655.0" y="160">longest streak</text></g>
-<text class="month rise" style="animation-delay:.3s" x="48.8" y="197">Dec</text>
+<text class="month rise" style="animation-delay:.3s" x="64.0" y="197">Jan</text>
+<text class="month rise" style="animation-delay:.3s" x="124.8" y="197">Feb</text>
+<text class="month rise" style="animation-delay:.3s" x="185.6" y="197">Mar</text>
+<text class="month rise" style="animation-delay:.3s" x="261.6" y="197">Apr</text>
+<text class="month rise" style="animation-delay:.3s" x="322.4" y="197">May</text>
+<text class="month rise" style="animation-delay:.3s" x="398.4" y="197">Jun</text>
+<text class="month rise" style="animation-delay:.3s" x="459.2" y="197">Jul</text>
+<text class="month rise" style="animation-delay:.3s" x="520.0" y="197">Aug</text>
+<text class="month rise" style="animation-delay:.3s" x="596.0" y="197">Sep</text>
+<text class="month rise" style="animation-delay:.3s" x="656.8" y="197">Oct</text>
+<text class="month rise" style="animation-delay:.3s" x="717.6" y="197">Nov</text>
+<text class="month rise" style="animation-delay:.3s" x="793.6" y="197">Dec</text>
 <rect class="cell" style="animation-delay:0.350s" x="48.8" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.362s" x="48.8" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.374s" x="48.8" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -45,7 +56,6 @@
 <rect class="cell" style="animation-delay:0.398s" x="48.8" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.410s" x="48.8" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.422s" x="48.8" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="64.0" y="197">Jan</text>
 <rect class="cell" style="animation-delay:0.368s" x="64.0" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.380s" x="64.0" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.392s" x="64.0" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -74,7 +84,6 @@
 <rect class="cell" style="animation-delay:0.470s" x="109.6" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.482s" x="109.6" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.494s" x="109.6" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="124.8" y="197">Feb</text>
 <rect class="cell" style="animation-delay:0.440s" x="124.8" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.452s" x="124.8" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.464s" x="124.8" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -103,7 +112,6 @@
 <rect class="cell" style="animation-delay:0.542s" x="170.4" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.554s" x="170.4" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.566s" x="170.4" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="185.6" y="197">Mar</text>
 <rect class="cell" style="animation-delay:0.512s" x="185.6" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.524s" x="185.6" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.536s" x="185.6" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -139,7 +147,6 @@
 <rect class="cell" style="animation-delay:0.632s" x="246.4" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.644s" x="246.4" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.656s" x="246.4" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="261.6" y="197">Apr</text>
 <rect class="cell" style="animation-delay:0.602s" x="261.6" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.614s" x="261.6" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.626s" x="261.6" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -168,7 +175,6 @@
 <rect class="cell" style="animation-delay:0.704s" x="307.2" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.716s" x="307.2" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.728s" x="307.2" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="322.4" y="197">May</text>
 <rect class="cell" style="animation-delay:0.674s" x="322.4" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.686s" x="322.4" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.698s" x="322.4" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -204,7 +210,6 @@
 <rect class="cell" style="animation-delay:0.794s" x="383.2" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.806s" x="383.2" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.818s" x="383.2" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="398.4" y="197">Jun</text>
 <rect class="cell" style="animation-delay:0.764s" x="398.4" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.776s" x="398.4" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.788s" x="398.4" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -233,7 +238,6 @@
 <rect class="cell" style="animation-delay:0.866s" x="444.0" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.878s" x="444.0" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.890s" x="444.0" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="459.2" y="197">Jul</text>
 <rect class="cell" style="animation-delay:0.836s" x="459.2" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.848s" x="459.2" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.860s" x="459.2" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -262,7 +266,6 @@
 <rect class="cell" style="animation-delay:0.938s" x="504.8" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.950s" x="504.8" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.962s" x="504.8" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="520.0" y="197">Aug</text>
 <rect class="cell" style="animation-delay:0.908s" x="520.0" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.920s" x="520.0" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:0.932s" x="520.0" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -298,7 +301,6 @@
 <rect class="cell" style="animation-delay:1.028s" x="580.8" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.040s" x="580.8" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.052s" x="580.8" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="596.0" y="197">Sep</text>
 <rect class="cell" style="animation-delay:0.998s" x="596.0" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.010s" x="596.0" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.022s" x="596.0" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -327,7 +329,6 @@
 <rect class="cell" style="animation-delay:1.100s" x="641.6" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.112s" x="641.6" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.124s" x="641.6" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="656.8" y="197">Oct</text>
 <rect class="cell" style="animation-delay:1.070s" x="656.8" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.082s" x="656.8" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.094s" x="656.8" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -356,7 +357,6 @@
 <rect class="cell" style="animation-delay:1.172s" x="702.4" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.184s" x="702.4" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.196s" x="702.4" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="717.6" y="197">Nov</text>
 <rect class="cell" style="animation-delay:1.142s" x="717.6" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.154s" x="717.6" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.166s" x="717.6" y="236.4" width="12" height="12" rx="3" fill="#99f6e4"/>
@@ -392,7 +392,6 @@
 <rect class="cell" style="animation-delay:1.262s" x="778.4" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.274s" x="778.4" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.286s" x="778.4" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<text class="month rise" style="animation-delay:.3s" x="793.6" y="197">Dec</text>
 <rect class="cell" style="animation-delay:1.232s" x="793.6" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.244s" x="793.6" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.256s" x="793.6" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
