@@ -63,6 +63,9 @@ STATUS = [
 ]
 ICON_DIR = Path(__file__).resolve().parent / "icons"
 
+# Tiles for the AI assistants row of the tech stack, drawn like skillicons.dev.
+AI_TOOLS = ["claude", "openai", "gemini"]
+
 # "What I do" cards: (title, description, icon).
 SERVICES = [
     ("WordPress Custom Themes", "Block themes and Full Site Editing, custom and dynamic blocks, plugins, REST API and WooCommerce. No page builders, WPCS-clean PHP.", "wordpress"),
@@ -311,6 +314,27 @@ def render_services(theme: dict, font_data: str) -> str:
 """
 
 
+def render_ai_tiles() -> str:
+    """Rounded dark tiles matching skillicons.dev (256 px, 300 px pitch)."""
+    parts = []
+    for index, name in enumerate(AI_TOOLS):
+        source = (ICON_DIR / f"{name}.svg").read_text(encoding="utf-8")
+        inner = re.search(r"<svg[^>]*>(.*)</svg>", source, re.S).group(1)
+        inner = re.sub(r"<title>.*?</title>", "", inner)
+        inner = inner.replace('id="', f'id="{name}-').replace("url(#", f"url(#{name}-")
+        fill = ' fill="#ffffff"' if name == "openai" else ""
+        x = index * 300
+        parts.append(
+            f'<g transform="translate({x} 0)"><rect width="256" height="256" rx="60" fill="#242938"/>'
+            f'<svg x="56" y="56" width="144" height="144" viewBox="0 0 24 24"{fill}>{inner}</svg></g>'
+        )
+    width = len(AI_TOOLS) * 300 - 44
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="256" viewBox="0 0 {width} 256" '
+        f'role="img" aria-label="Claude, ChatGPT, Gemini">{"".join(parts)}</svg>\n'
+    )
+
+
 def logo_inner(color: str) -> tuple[str, str]:
     """Return the mark's viewBox and inner markup, recoloured."""
     source = LOGO_SOURCE.read_text(encoding="utf-8")
@@ -320,6 +344,9 @@ def logo_inner(color: str) -> tuple[str, str]:
     # Prefix clip-path ids so they cannot clash with ids of the hero itself.
     inner = inner.replace('id="l"', 'id="mark-l"').replace('id="r"', 'id="mark-r"')
     inner = inner.replace("url(#l)", "url(#mark-l)").replace("url(#r)", "url(#mark-r)")
+    # The two halves meet at x≈192; overlap them by a few units so no
+    # antialiased hairline shows down the middle at small sizes.
+    inner = inner.replace("H 192.570312", "H 198").replace("M 191.652344 88.496094 H 326.875 V 295.839844 H 191.652344", "M 186 88.496094 H 326.875 V 295.839844 H 186")
     return view_box, inner
 
 
@@ -434,12 +461,14 @@ def render_cta(theme: dict, font_data: str) -> str:
   .text    {{ font-size: 16px; fill: {theme['muted']}; }}
   .button  {{ font-size: 16px; font-weight: 600; fill: #ffffff; }}
   .pulse   {{ transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }}
-  .orbit   {{ transform-origin: 780px 105px; animation: spin 18s linear infinite; }}
+  .ripple  {{ transform-origin: 780px 105px; opacity: 0; animation: ripple 4.5s cubic-bezier(.2,.6,.3,1) infinite; }}
+  .beat    {{ transform-origin: 780px 105px; animation: beat 4.5s ease-in-out infinite; }}
   .shine   {{ animation: shine 4s ease-in-out infinite; }}
   @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .6; }} 70%, 100% {{ transform: scale(3.2); opacity: 0; }} }}
-  @keyframes spin  {{ to {{ transform: rotate(360deg); }} }}
+  @keyframes ripple {{ 0% {{ transform: scale(1); opacity: .55; }} 80%, 100% {{ transform: scale(2.3); opacity: 0; }} }}
+  @keyframes beat   {{ 0%, 100% {{ transform: scale(.9); }} 12% {{ transform: scale(1.06); }} 24% {{ transform: scale(1); }} }}
   @keyframes shine {{ 0%, 60% {{ transform: translateX(-160px); }} 100% {{ transform: translateX(260px); }} }}
-  @media (prefers-reduced-motion: reduce) {{ .pulse, .orbit, .shine {{ animation: none; }} .pulse, .shine {{ opacity: 0; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .pulse, .ripple, .beat, .shine {{ animation: none; }} .ripple {{ opacity: 0; }} .pulse, .shine {{ opacity: 0; }} }}
 </style>
 <defs>
   <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{theme['accent']}"/><stop offset="1" stop-color="{theme['accent_2']}"/></linearGradient>
@@ -462,17 +491,23 @@ def render_cta(theme: dict, font_data: str) -> str:
 <g clip-path="url(#btn-clip)"><rect class="shine" x="40" y="140" width="80" height="46" fill="url(#gloss)"/></g>
 <text class="button" x="135" y="169" text-anchor="middle">{html.escape(CTA_BUTTON)}</text>
 
-<!-- Small seal echo on the right -->
-<g fill="none" stroke="{theme['line']}"><circle cx="780" cy="105" r="62"/><circle cx="780" cy="105" r="44" stroke-dasharray="2 5"/></g>
-<circle cx="780" cy="105" r="32" fill="url(#disc)" stroke="{theme['disc_edge']}"/>
-<svg x="760" y="90" width="40" height="31" viewBox="{view_box}">{mark}</svg>
-<g class="orbit"><circle cx="842" cy="105" r="5" fill="{theme['planet']}"/><circle cx="736" cy="105" r="3" fill="{theme['electron']}"/></g>
+<!-- Logo with a heartbeat: it grows, settles, and sends out soft ripples -->
+<g fill="none" stroke="{theme['tick']}" stroke-width="1.2">
+  <circle class="ripple" cx="780" cy="105" r="34"/>
+  <circle class="ripple" cx="780" cy="105" r="34" style="animation-delay:1.5s"/>
+  <circle class="ripple" cx="780" cy="105" r="34" style="animation-delay:3s"/>
+</g>
+<g class="beat">
+  <circle cx="780" cy="105" r="34" fill="url(#disc)" stroke="{theme['disc_edge']}"/>
+  <svg x="758" y="88" width="44" height="34" viewBox="{view_box}">{mark}</svg>
+</g>
 </svg>
 """
 
 
 def main() -> None:
     font_data = embedded_font()
+    (ROOT / "assets" / "stack-ai.svg").write_text(render_ai_tiles(), encoding="utf-8")
     for mode, theme in THEMES.items():
         path = ROOT / "assets" / f"hero-{mode}.svg"
         path.write_text(render(theme, font_data), encoding="utf-8")
