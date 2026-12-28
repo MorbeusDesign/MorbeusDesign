@@ -63,8 +63,8 @@ STATUS = [
 ]
 ICON_DIR = Path(__file__).resolve().parent / "icons"
 
-# Tiles for the AI assistants row of the tech stack, drawn like skillicons.dev.
-AI_TOOLS = ["claude", "openai", "gemini"]
+# Tiles for the AI coding agents row of the tech stack, drawn like skillicons.dev.
+AI_TOOLS = ["claudecode", "codex", "geminicli"]
 
 # "What I do" cards: (title, description, icon).
 SERVICES = [
@@ -322,7 +322,7 @@ def render_ai_tiles() -> str:
         inner = re.search(r"<svg[^>]*>(.*)</svg>", source, re.S).group(1)
         inner = re.sub(r"<title>.*?</title>", "", inner)
         inner = inner.replace('id="', f'id="{name}-').replace("url(#", f"url(#{name}-")
-        fill = ' fill="#ffffff"' if name == "openai" else ""
+        fill = ""
         x = index * 300
         parts.append(
             f'<g transform="translate({x} 0)"><rect width="256" height="256" rx="60" fill="#242938"/>'
@@ -331,7 +331,7 @@ def render_ai_tiles() -> str:
     width = len(AI_TOOLS) * 300 - 44
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="256" viewBox="0 0 {width} 256" '
-        f'role="img" aria-label="Claude, ChatGPT, Gemini">{"".join(parts)}</svg>\n'
+        f'role="img" aria-label="Claude Code, Codex, Gemini CLI">{"".join(parts)}</svg>\n'
     )
 
 

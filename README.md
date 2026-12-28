@@ -53,8 +53,8 @@ I work across the whole chain: brand and interface design, design systems, front
       <img src="https://img.shields.io/badge/LLM_APIs-0f766e?style=flat-square" alt="LLM APIs" height="20"></td>
   </tr>
   <tr>
-    <td><b>AI assistants</b></td>
-    <td><img src="assets/stack-ai.svg" alt="Claude, ChatGPT, Gemini" height="40"></td>
+    <td><b>AI coding agents</b></td>
+    <td><img src="assets/stack-ai.svg" alt="Claude Code, Codex, Gemini CLI" height="40"></td>
   </tr>
   <tr>
     <td><b>Design &amp; brand</b></td>
