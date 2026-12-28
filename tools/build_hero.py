@@ -26,7 +26,8 @@ from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT_SOURCE = ROOT / "assets" / "fonts" / "Geist-Variable.woff2"
-LOGO_SOURCE = ROOT / "assets" / "logo-mark-light.svg"
+# Single-path mark from the 28 Dec 2026 logo set: no clipped halves, so no seam.
+LOGO_SOURCE = ROOT / "tools" / "logo-mark.svg"
 
 WIDTH, HEIGHT = 900, 320
 CX, CY = 168, 160  # centre of the seal
@@ -341,12 +342,6 @@ def logo_inner(color: str) -> tuple[str, str]:
     view_box = re.search(r'viewBox="([^"]+)"', source).group(1)
     inner = re.search(r"<svg[^>]*>(.*)</svg>", source, re.S).group(1)
     inner = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', f'fill="{color}"', inner)
-    # Prefix clip-path ids so they cannot clash with ids of the hero itself.
-    inner = inner.replace('id="l"', 'id="mark-l"').replace('id="r"', 'id="mark-r"')
-    inner = inner.replace("url(#l)", "url(#mark-l)").replace("url(#r)", "url(#mark-r)")
-    # The two halves meet at x≈192; overlap them by a few units so no
-    # antialiased hairline shows down the middle at small sizes.
-    inner = inner.replace("H 192.570312", "H 198").replace("M 191.652344 88.496094 H 326.875 V 295.839844 H 191.652344", "M 186 88.496094 H 326.875 V 295.839844 H 186")
     return view_box, inner
 
 
@@ -447,11 +442,23 @@ def render(theme: dict, font_data: str) -> str:
 """
 
 
+# Heartbeat of the CTA logo: rest, quick swell, settle, slow return.
+BEAT_SCALES = (0.94, 1.06, 1.0, 0.94)
+BEAT_TIMES = "0;.12;.24;1"
+BEAT_SPLINES = ".4 0 .2 1;.4 0 .2 1;.4 0 .6 1"
+
+
+def beat(size: float, centre: float = 0, sign: int = 1) -> str:
+    """SMIL values for one geometric attribute across the beat."""
+    return ";".join(f"{centre + sign * size * k:.2f}" for k in BEAT_SCALES)
+
+
 def render_cta(theme: dict, font_data: str) -> str:
     """Closing call-to-action banner; the README wraps it in a link."""
-    width, height = 900, 210
+    width, height, margin = 900, 210, 12
     view_box, mark = logo_inner(theme["mark"])
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(CTA_EYEBROW.title())}. {html.escape(CTA_TITLE)} {html.escape(CTA_TEXT)}">
+    outer_w, outer_h = width + 2 * margin, height + 2 * margin + 8
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{outer_w}" height="{outer_h}" viewBox="0 0 {outer_w} {outer_h}" role="img" aria-label="{html.escape(CTA_EYEBROW.title())}. {html.escape(CTA_TITLE)} {html.escape(CTA_TEXT)}">
 <title>{html.escape(CTA_TITLE)}</title>
 <style>
   @font-face {{ font-family: "Geist"; font-weight: 100 900; src: url(data:font/woff2;base64,{font_data}) format("woff2"); }}
@@ -462,24 +469,24 @@ def render_cta(theme: dict, font_data: str) -> str:
   .button  {{ font-size: 16px; font-weight: 600; fill: #ffffff; }}
   .pulse   {{ transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }}
   .ripple  {{ transform-origin: 780px 105px; opacity: 0; animation: ripple 4.5s cubic-bezier(.2,.6,.3,1) infinite; }}
-  .beat    {{ transform-origin: 780px 105px; animation: beat 4.5s ease-in-out infinite; }}
   .shine   {{ animation: shine 4s ease-in-out infinite; }}
   @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .6; }} 70%, 100% {{ transform: scale(3.2); opacity: 0; }} }}
   @keyframes ripple {{ 0% {{ transform: scale(1); opacity: .55; }} 80%, 100% {{ transform: scale(2.3); opacity: 0; }} }}
-  @keyframes beat   {{ 0%, 100% {{ transform: scale(.9); }} 12% {{ transform: scale(1.06); }} 24% {{ transform: scale(1); }} }}
   @keyframes shine {{ 0%, 60% {{ transform: translateX(-160px); }} 100% {{ transform: translateX(260px); }} }}
-  @media (prefers-reduced-motion: reduce) {{ .pulse, .ripple, .beat, .shine {{ animation: none; }} .ripple {{ opacity: 0; }} .pulse, .shine {{ opacity: 0; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .pulse, .ripple, .shine {{ animation: none; }} .ripple {{ opacity: 0; }} .pulse, .shine {{ opacity: 0; }} }}
 </style>
 <defs>
-  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{theme['accent']}"/><stop offset="1" stop-color="{theme['accent_2']}"/></linearGradient>
   <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
   <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <radialGradient id="disc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="{theme['disc_from']}"/><stop offset="1" stop-color="{theme['disc_to']}"/></radialGradient>
-  <clipPath id="card"><rect x="0" y="0" width="{width}" height="{height}" rx="16"/></clipPath>
+  <filter id="lift" x="-5%" y="-10%" width="110%" height="135%">
+    <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="{theme['shadow']}" flood-opacity="{theme['shadow_near']}"/>
+    <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="{theme['shadow']}" flood-opacity="{theme['shadow_far']}"/>
+  </filter>
   <clipPath id="btn-clip"><rect x="40" y="140" width="190" height="46" rx="23"/></clipPath>
 </defs>
-<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="16" fill="none" stroke="{theme['line']}"/>
-<rect x="0" y="0" width="{width}" height="3" fill="url(#ink)" clip-path="url(#card)"/>
+<g transform="translate({margin} {margin})">
+<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="16" fill="{theme['surface']}" stroke="{theme['card_line']}" filter="url(#lift)"/>
 
 <circle class="pulse" cx="46" cy="46" r="4.5" fill="{theme['accent']}"/>
 <circle cx="46" cy="46" r="4.5" fill="{theme['accent']}"/>
@@ -497,9 +504,17 @@ def render_cta(theme: dict, font_data: str) -> str:
   <circle class="ripple" cx="780" cy="105" r="34" style="animation-delay:1.5s"/>
   <circle class="ripple" cx="780" cy="105" r="34" style="animation-delay:3s"/>
 </g>
-<g class="beat">
-  <circle cx="780" cy="105" r="34" fill="url(#disc)" stroke="{theme['disc_edge']}"/>
-  <svg x="758" y="88" width="44" height="34" viewBox="{view_box}">{mark}</svg>
+<!-- The beat animates geometry (SMIL) instead of a CSS scale: a scaled
+     layer is rasterised once and stretched, which blurs the mark. -->
+<circle cx="780" cy="105" r="34" fill="url(#disc)" stroke="{theme['disc_edge']}">
+  <animate attributeName="r" dur="4.5s" repeatCount="indefinite" values="{beat(34)}" keyTimes="{BEAT_TIMES}" calcMode="spline" keySplines="{BEAT_SPLINES}"/>
+</circle>
+<svg x="760" y="90" width="40" height="30" viewBox="{view_box}">{mark}
+  <animate attributeName="x" dur="4.5s" repeatCount="indefinite" values="{beat(20, 780, -1)}" keyTimes="{BEAT_TIMES}" calcMode="spline" keySplines="{BEAT_SPLINES}"/>
+  <animate attributeName="y" dur="4.5s" repeatCount="indefinite" values="{beat(15, 105, -1)}" keyTimes="{BEAT_TIMES}" calcMode="spline" keySplines="{BEAT_SPLINES}"/>
+  <animate attributeName="width" dur="4.5s" repeatCount="indefinite" values="{beat(40)}" keyTimes="{BEAT_TIMES}" calcMode="spline" keySplines="{BEAT_SPLINES}"/>
+  <animate attributeName="height" dur="4.5s" repeatCount="indefinite" values="{beat(30)}" keyTimes="{BEAT_TIMES}" calcMode="spline" keySplines="{BEAT_SPLINES}"/>
+</svg>
 </g>
 </svg>
 """
