@@ -20,6 +20,8 @@
 
 ## About
 
+<img src="assets/fabio-trupia.webp" alt="Portrait of Fabio Trupia" width="200" align="right">
+
 I'm Fabio, an independent developer and designer from Cologne. I wrote my first HTML page in 1995, back when CSS was still a rumour, and I've been designing and building for the web professionally since 2012, first as **Morbeus Design**, today as **[Morbeus Development](https://morbeusdevelopment.com)**.
 
 I work across the whole chain: brand and interface design, design systems, front end and back end, data analysis and AI integration. One person who understands every layer means fewer handovers, fewer surprises and code that the next developer can read without a map. I work with clients and teams **worldwide**, remotely and in English, Italian or German.
