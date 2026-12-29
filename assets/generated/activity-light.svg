@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="GitHub activity: 75 contributions in the last 12 months, current streak 1 day, longest streak 6 days. Languages: PHP 56%, JavaScript 18%, CSS 12%, Python 11%, HTML 2%, TypeScript 1%. 52 commits, 21 pull requests, 0 issues, 0 code reviews.">
-<title>GitHub activity: 75 contributions in the last 12 months, current streak 1 day, longest streak 6 days. Languages: PHP 56%, JavaScript 18%, CSS 12%, Python 11%, HTML 2%, TypeScript 1%. 52 commits, 21 pull requests, 0 issues, 0 code reviews.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="GitHub activity: 101 contributions in the last 12 months, current streak 1 day, longest streak 7 days. Languages: PHP 56%, JavaScript 18%, CSS 12%, Python 11%, HTML 2%, TypeScript 1%. 55 commits, 23 pull requests, 0 issues, 0 code reviews.">
+<title>GitHub activity: 101 contributions in the last 12 months, current streak 1 day, longest streak 7 days. Languages: PHP 56%, JavaScript 18%, CSS 12%, Python 11%, HTML 2%, TypeScript 1%. 55 commits, 23 pull requests, 0 issues, 0 code reviews.</title>
 <style>
   .eyebrow { font: 600 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: .14em; fill: #0f766e; }
   .title   { font: 600 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #0f172a; }
@@ -35,11 +35,11 @@
 <g clip-path="url(#card)"><ellipse cx="60" cy="0" rx="520" ry="300" fill="url(#glow)"/></g>
 <text class="eyebrow rise" x="40" y="46">GITHUB · LAST 12 MONTHS</text>
 <text class="title rise" style="animation-delay:.05s" x="40" y="76">Contribution activity</text>
-<g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#0f766e"/><circle cx="726" cy="42" r="4" fill="#0f766e"/><text class="meta" x="860" y="46" text-anchor="end">updated 28 Dec 2026</text></g>
-<g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">75</text><text class="label" x="40.0" y="160">contributions</text></g>
-<g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">187</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
+<g class="rise" style="animation-delay:.1s"><circle class="pulse" cx="726" cy="42" r="4" fill="#0f766e"/><circle cx="726" cy="42" r="4" fill="#0f766e"/><text class="meta" x="860" y="46" text-anchor="end">updated 29 Dec 2026</text></g>
+<g class="rise" style="animation-delay:0.15s"><text class="value" x="40.0" y="138">101</text><text class="label" x="40.0" y="160">contributions</text></g>
+<g class="rise" style="animation-delay:0.24s"><text class="value" x="245.0" y="138">213</text><text class="label" x="245.0" y="160">since joining in 2019</text></g>
 <g class="rise" style="animation-delay:0.33s"><text class="value" x="450.0" y="138">1</text><text class="unit" x="478.0" y="138">day</text><text class="label" x="450.0" y="160">current streak</text></g>
-<g class="rise" style="animation-delay:0.42s"><text class="value" x="655.0" y="138">6</text><text class="unit" x="683.0" y="138">days</text><text class="label" x="655.0" y="160">longest streak</text></g>
+<g class="rise" style="animation-delay:0.42s"><text class="value" x="655.0" y="138">7</text><text class="unit" x="683.0" y="138">days</text><text class="label" x="655.0" y="160">longest streak</text></g>
 <text class="month rise" style="animation-delay:.3s" x="64.0" y="197">Jan</text>
 <text class="month rise" style="animation-delay:.3s" x="124.8" y="197">Feb</text>
 <text class="month rise" style="animation-delay:.3s" x="185.6" y="197">Mar</text>
@@ -362,14 +362,14 @@
 <rect class="cell" style="animation-delay:1.196s" x="702.4" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.142s" x="717.6" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.154s" x="717.6" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.166s" x="717.6" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.178s" x="717.6" y="251.6" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.166s" x="717.6" y="236.4" width="12" height="12" rx="3" fill="#99f6e4"/>
+<rect class="cell" style="animation-delay:1.178s" x="717.6" y="251.6" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.190s" x="717.6" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.202s" x="717.6" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.214s" x="717.6" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.214s" x="717.6" y="297.2" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.160s" x="732.8" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.172s" x="732.8" y="221.2" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.184s" x="732.8" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.184s" x="732.8" y="236.4" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.196s" x="732.8" y="251.6" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.208s" x="732.8" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.220s" x="732.8" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
@@ -408,7 +408,7 @@
 <rect class="cell" style="animation-delay:1.286s" x="808.8" y="251.6" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.298s" x="808.8" y="266.8" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.310s" x="808.8" y="282.0" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.322s" x="808.8" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
+<rect class="cell" style="animation-delay:1.322s" x="808.8" y="297.2" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.268s" x="824.0" y="206.0" width="12" height="12" rx="3" fill="#115e59"/>
 <rect class="cell" style="animation-delay:1.280s" x="824.0" y="221.2" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.292s" x="824.0" y="236.4" width="12" height="12" rx="3" fill="#99f6e4"/>
@@ -417,7 +417,8 @@
 <rect class="cell" style="animation-delay:1.328s" x="824.0" y="282.0" width="12" height="12" rx="3" fill="#99f6e4"/>
 <rect class="cell" style="animation-delay:1.340s" x="824.0" y="297.2" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect class="cell" style="animation-delay:1.286s" x="839.2" y="206.0" width="12" height="12" rx="3" fill="#eef2f6"/>
-<rect class="cell" style="animation-delay:1.298s" x="839.2" y="221.2" width="12" height="12" rx="3" fill="#99f6e4"/>
+<rect class="cell" style="animation-delay:1.298s" x="839.2" y="221.2" width="12" height="12" rx="3" fill="#2dd4bf"/>
+<rect class="cell" style="animation-delay:1.310s" x="839.2" y="236.4" width="12" height="12" rx="3" fill="#eef2f6"/>
 <g class="rise" style="animation-delay:1.2s"><text class="month" x="743" y="334.4" text-anchor="end">less</text>
 <rect x="751" y="324.4" width="12" height="12" rx="3" fill="#eef2f6"/>
 <rect x="766" y="324.4" width="12" height="12" rx="3" fill="#99f6e4"/>
@@ -428,22 +429,22 @@
 <text class="month rise" style="animation-delay:1.2s" x="48.80000000000007" y="334.4">15 repositories · 5 stars</text>
 <line x1="40" y1="348.4" x2="860" y2="348.4" stroke="#d0d7de"/>
 <text class="section rise" style="animation-delay:1.3s" x="40" y="374.4">CONTRIBUTION MIX</text>
-<g class="rise" style="animation-delay:1.35s"><text class="row" x="40" y="404.4">Commits</text><rect x="152" y="396.4" width="230.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.45s" x="152" y="396.4" width="230.0" height="6" rx="3" fill="url(#ink)"/><text class="count" x="426.0" y="404.4" text-anchor="end">52</text></g>
-<g class="rise" style="animation-delay:1.41s"><text class="row" x="40" y="430.4">Pull requests</text><rect x="152" y="422.4" width="230.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.53s" x="152" y="422.4" width="92.9" height="6" rx="3" fill="url(#ink)"/><text class="count" x="426.0" y="430.4" text-anchor="end">21</text></g>
+<g class="rise" style="animation-delay:1.35s"><text class="row" x="40" y="404.4">Commits</text><rect x="152" y="396.4" width="230.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.45s" x="152" y="396.4" width="230.0" height="6" rx="3" fill="url(#ink)"/><text class="count" x="426.0" y="404.4" text-anchor="end">55</text></g>
+<g class="rise" style="animation-delay:1.41s"><text class="row" x="40" y="430.4">Pull requests</text><rect x="152" y="422.4" width="230.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.53s" x="152" y="422.4" width="96.2" height="6" rx="3" fill="url(#ink)"/><text class="count" x="426.0" y="430.4" text-anchor="end">23</text></g>
 <g class="rise" style="animation-delay:1.47s"><text class="row" x="40" y="456.4">Issues</text><rect x="152" y="448.4" width="230.0" height="6" rx="3" fill="#eef2f6"/><text class="count" x="426.0" y="456.4" text-anchor="end">0</text></g>
 <g class="rise" style="animation-delay:1.53s"><text class="row" x="40" y="482.4">Code reviews</text><rect x="152" y="474.4" width="230.0" height="6" rx="3" fill="#eef2f6"/><text class="count" x="426.0" y="482.4" text-anchor="end">0</text></g>
 <text class="section rise" style="animation-delay:1.3s" x="474.0" y="374.4">COMMITS BY REPOSITORY</text>
-<g class="rise" style="animation-delay:1.40s"><text class="row" x="474.0" y="404.4">morbeus-devtools</text><rect x="710.0" y="396.4" width="110.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.50s" x="710.0" y="396.4" width="110.0" height="6" rx="3" fill="#0d9488"/><text class="count" x="860" y="404.4" text-anchor="end">26</text></g>
-<g class="rise" style="animation-delay:1.46s"><text class="row" x="474.0" y="430.4">morbeus-markdown-workspace</text><rect x="710.0" y="422.4" width="110.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.58s" x="710.0" y="422.4" width="71.9" height="6" rx="3" fill="#0d9488"/><text class="count" x="860" y="430.4" text-anchor="end">17</text></g>
-<g class="rise" style="animation-delay:1.52s"><text class="row" x="474.0" y="456.4">MorbeusDesign</text><rect x="710.0" y="448.4" width="110.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.66s" x="710.0" y="448.4" width="38.1" height="6" rx="3" fill="#0d9488"/><text class="count" x="860" y="456.4" text-anchor="end">9</text></g>
+<g class="rise" style="animation-delay:1.40s"><text class="row" x="474.0" y="404.4">morbeus-devtools</text><rect x="710.0" y="396.4" width="110.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.50s" x="710.0" y="396.4" width="110.0" height="6" rx="3" fill="#0d9488"/><text class="count" x="860" y="404.4" text-anchor="end">27</text></g>
+<g class="rise" style="animation-delay:1.46s"><text class="row" x="474.0" y="430.4">morbeus-markdown-workspace</text><rect x="710.0" y="422.4" width="110.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.58s" x="710.0" y="422.4" width="77.4" height="6" rx="3" fill="#0d9488"/><text class="count" x="860" y="430.4" text-anchor="end">19</text></g>
+<g class="rise" style="animation-delay:1.52s"><text class="row" x="474.0" y="456.4">MorbeusDesign</text><rect x="710.0" y="448.4" width="110.0" height="6" rx="3" fill="#eef2f6"/><rect class="slide" style="animation-delay:1.66s" x="710.0" y="448.4" width="36.7" height="6" rx="3" fill="#0d9488"/><text class="count" x="860" y="456.4" text-anchor="end">9</text></g>
 <text class="month rise" style="animation-delay:1.7s" x="474.0" y="506.4">2 new repositories created this year</text>
 <rect x="40" y="536" width="820" height="8" rx="4" fill="#eef2f6"/>
 <g clip-path="url(#bar)">
-<rect class="slide" style="animation-delay:1.00s" x="40.0" y="536" width="462.9" height="8" fill="#4F5D95"/>
-<rect class="slide" style="animation-delay:1.08s" x="502.4" y="536" width="146.4" height="8" fill="#f1e05a"/>
-<rect class="slide" style="animation-delay:1.16s" x="648.3" y="536" width="98.7" height="8" fill="#663399"/>
-<rect class="slide" style="animation-delay:1.24s" x="746.5" y="536" width="91.9" height="8" fill="#3572A5"/>
-<rect class="slide" style="animation-delay:1.32s" x="837.9" y="536" width="15.5" height="8" fill="#e34c26"/>
+<rect class="slide" style="animation-delay:1.00s" x="40.0" y="536" width="461.9" height="8" fill="#4F5D95"/>
+<rect class="slide" style="animation-delay:1.08s" x="501.4" y="536" width="146.6" height="8" fill="#f1e05a"/>
+<rect class="slide" style="animation-delay:1.16s" x="647.5" y="536" width="99.6" height="8" fill="#663399"/>
+<rect class="slide" style="animation-delay:1.24s" x="746.6" y="536" width="91.9" height="8" fill="#3572A5"/>
+<rect class="slide" style="animation-delay:1.32s" x="838.0" y="536" width="15.5" height="8" fill="#e34c26"/>
 <rect class="slide" style="animation-delay:1.40s" x="852.9" y="536" width="7.6" height="8" fill="#3178c6"/>
 </g>
 <g class="rise" style="animation-delay:1.20s"><circle cx="44" cy="566" r="4" fill="#4F5D95"/><text class="lang" x="54" y="570">PHP 56%</text></g>
